@@ -41,6 +41,10 @@ initializeLocalizedDate(injector.getInstance(LocaleService));
 // notifications display management
 injector.getInstance(NotificationRenderer).initialize();
 
+// Initialiser le système de logging avec batching
+// TODO [logger]: uncomment to activate logging
+// initializeBatchedLogging();
+
 const reactApp: JSX.Element = (
   <StrictMode>
     <App />

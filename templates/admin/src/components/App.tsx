@@ -9,6 +9,9 @@ const logger: Logger = new Logger('App');
 export default function App() {
   logger.info('Render App');
 
+  // TODO [logger]: uncomment to activate logging
+  // useLoggerService();
+
   return (
     <GlobalErrorBoundary>
       <RouteProvider>

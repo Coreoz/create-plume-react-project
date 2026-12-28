@@ -1,3 +1,4 @@
+import installLoggingServiceModule from '@lib/frontend-logging/services/logging-service-module.ts';
 import { Scheduler } from 'simple-job-scheduler';
 import { Injector } from 'plume-ts-di';
 import { BrowserUserActivityListener, IdlenessDetector, UserActivityListener } from 'browser-user-session';
@@ -14,4 +15,5 @@ export default function installServicesModule(injector: Injector) {
   injector.registerSingleton(ObservableNotificationEngine);
   injector.registerSingleton(ObservableNotificationEngine, NotificationEngine);
   injector.registerSingleton(Scheduler);
+  installLoggingServiceModule(injector);
 }

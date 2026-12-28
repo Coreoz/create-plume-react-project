@@ -1,3 +1,4 @@
+import installLoggingApiModule from '@lib/frontend-logging/api/logging-api-module.ts';
 import { Injector } from 'plume-ts-di';
 import ApiHttpClient from './ApiHttpClient';
 import ApiHttpClientAuthenticated from './ApiHttpClientAuthenticated';
@@ -9,4 +10,5 @@ export default function installApiModule(injector: Injector) {
   injector.registerSingleton(ApiHttpClientAuthenticated);
   injector.registerSingleton(ApiHttpClientAuthenticated, PlumeAdminHttpClient);
   injector.registerSingleton(SessionApi);
+  installLoggingApiModule(injector);
 }
