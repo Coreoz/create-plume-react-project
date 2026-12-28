@@ -1,0 +1,168 @@
+.action {
+  --action-color: #{$primary-color};
+  --action-text-color: #{$white};
+
+  $action-square-size: 32px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacer-2;
+  position: relative;
+  padding: $spacer-2 $spacer-4;
+  border: 1px solid transparent;
+  border-radius: $border-radius-8;
+  color: var(--action-text-color);
+  font-family: $base-font-family;
+  font-size: $font-size-normal;
+  text-decoration: none;
+  cursor: pointer;
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    font-family: inherit;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  // Colors
+  &--primary {
+    --action-color: #{$primary-color};
+    --action-text-color: #{$white};
+  }
+
+  &--secondary {
+    --action-color: #{$secondary-color};
+    --action-text-color: #{$white};
+  }
+
+  &--tertiary {
+    --action-color: #{$tertiary-color};
+    --action-text-color: #{$white};
+  }
+
+  &--danger {
+    --action-color: #{$danger-color};
+    --action-text-color: #{$white};
+  }
+
+  &--success {
+    --action-color: #{$success-color};
+    --action-text-color: #{$white};
+  }
+
+  &--muted {
+    --action-color: #{$muted-color};
+    --action-text-color: #{$white};
+  }
+
+  &--dark {
+    --action-color: #{$dark-color};
+    --action-text-color: #{$white};
+  }
+
+  &--white {
+    --action-color: #{$white};
+    --action-text-color: #{$text-black};
+  }
+
+  // Styles
+  &--filled {
+    border-color: var(--action-color);
+    background-color: var(--action-color);
+    color: var(--action-text-color);
+  }
+
+  &--outlined {
+    border-color: var(--action-color);
+    background-color: #{$white};
+    color: var(--action-color);
+  }
+
+  &--outlined-transparent {
+    border-color: var(--action-color);
+    background-color: transparent;
+    color: var(--action-color);
+  }
+
+  &--no-border {
+    padding: 0;
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--action-color);
+  }
+
+  &--transparent {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--action-color);
+  }
+
+  // Shapes
+  &--roundish {
+    border-radius: $border-radius-20;
+  }
+
+  &--squarish {
+    border-radius: $border-radius-8;
+  }
+
+  &--square {
+    width: $action-square-size;
+    height: $action-square-size;
+    padding: 0;
+  }
+
+  &--circle {
+    width: $action-square-size;
+    height: $action-square-size;
+    padding: 0;
+    border-radius: $border-radius-circle;
+  }
+
+  // Decorations
+  &--underlined {
+    text-decoration: underline;
+  }
+
+  &--italic {
+    font-style: italic;
+  }
+
+  // Fonts
+  &--main-font {
+    font-family: $base-font-family;
+  }
+
+  &--secondary-font {
+    font-family: $secondary-font-family;
+  }
+
+  // Order
+  &--normal {
+    flex-direction: row;
+  }
+
+  &--inverted {
+    flex-direction: row-reverse;
+  }
+
+  // States
+  &--disabled {
+    --action-color: #{$disabled-color};
+    --action-text-color: #{$white};
+
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
