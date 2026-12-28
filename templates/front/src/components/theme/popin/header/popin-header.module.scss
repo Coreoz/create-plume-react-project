@@ -1,0 +1,25 @@
+.popin-header {
+  display: flex;
+  flex-direction: column;
+  padding: 0 $box-padding;
+
+  &__close {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__title {
+    width: 100%;
+    margin: 0;
+    font-size: $font-size-extra-large;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  &__subtitle {
+    margin: 0;
+    padding-top: $spacer-2;
+    color: $muted-color;
+    text-align: left;
+  }
+}

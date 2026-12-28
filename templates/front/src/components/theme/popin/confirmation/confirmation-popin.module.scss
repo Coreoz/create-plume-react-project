@@ -1,0 +1,7 @@
+.confirmation-popin {
+  &__message {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-2;
+  }
+}
