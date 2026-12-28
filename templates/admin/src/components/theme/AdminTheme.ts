@@ -6,7 +6,7 @@ import InputPassword from '@components/theme/form/fields/InputPassword';
 import List from '@components/theme/list/List';
 import ListHead from '@components/theme/list/ListHead';
 import ListItem from '@components/theme/list/ListItem';
-import ConfirmationPopIn from '@components/theme/popin/ConfirmationPopIn';
+import ConfirmationPopIn from '@components/theme/popin/confirmation/ConfirmationPopIn';
 import {
   ActionButtonProps,
   ActionContainerProps,
@@ -51,7 +51,7 @@ import PanelContent from './panel/PanelContent';
 import PanelContentElement from './panel/PanelContentElement';
 import PanelContentElementColumn from './panel/PanelContentElementColumn';
 import PanelSeparator from './panel/PanelSeparator';
-import PanelTitle from './panel/PanelTitle';
+import PanelTitle from './panel/title/PanelTitle';
 import Popin from './popin/Popin';
 import SortSelect from './sort/SortSelect';
 

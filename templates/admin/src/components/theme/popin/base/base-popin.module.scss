@@ -1,0 +1,16 @@
+.base-popin {
+  $popin-width: 600px;
+  $popin-padding: $spacer-6;
+
+  max-width: 100%;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: $popin-width;
+    padding: $spacer-2 $popin-padding $spacer-4;
+    background-color: $white;
+    border-radius: $border-radius-3;
+  }
+}

@@ -24,22 +24,22 @@ export const buildActionClassnames = (
   ...decorations.map((decoration: ActionDecoration) => scss[`action--${decoration}`]),
   shape ? scss[`action--${shape}`] : undefined,
   {
-    [scss['action--disabled']]: disabled,
-    [scss['action--loading']]: isLoading,
+    [scss.actionDisabled]: disabled,
+    [scss.actionLoading]: isLoading,
   },
 );
 
 export const actionLabelClassnames = (isLoading: boolean = false): string => classNames(
-  scss['action__label'],
+  scss.actionLabel,
   {
-    [scss['action__label--loading']]: isLoading,
+    [scss.actionLabelLoading]: isLoading,
   },
 );
 
 export const actionLoadingProgressClassnames = (): string => classNames(
-  scss['action__loading-progress'],
+  scss.actionLoadingProgress,
 );
 
 export const actionLoadingProgressCircleClassnames = (): string => classNames(
-  scss['action__loading-progress-circle'],
+  scss.actionLoadingProgressCircle,
 );

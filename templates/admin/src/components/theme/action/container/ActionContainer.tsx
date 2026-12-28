@@ -26,11 +26,11 @@ export function ActionsContainer(
   }: Readonly<ActionContainerProps>,
 ) {
   return (
-    <div className={classNames(scss['actions-container'], className)}>
+    <div className={classNames(scss.actionsContainer, className)}>
       <div
         className={
           classNames(
-            scss['actions-container__content'],
+            scss.actionsContainerContent,
             scss[`actions-container__content--${position}`],
             scss[`actions-container__content--${orientation}`],
             scss[`actions-container__content--${sizing}`],

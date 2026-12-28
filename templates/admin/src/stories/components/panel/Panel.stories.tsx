@@ -3,7 +3,7 @@ import PanelContent from '@theme/panel/PanelContent';
 import PanelContentElement from '@theme/panel/PanelContentElement';
 import PanelContentElementColumn from '@theme/panel/PanelContentElementColumn';
 import PanelSeparator from '@theme/panel/PanelSeparator';
-import PanelTitle from '@theme/panel/PanelTitle';
+import PanelTitle from '@theme/panel/title/PanelTitle';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link } from 'type-route';
 
