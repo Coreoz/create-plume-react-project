@@ -46,14 +46,12 @@ import FormField from './form/fields/FormField';
 import InputSelect from './form/fields/InputSelect';
 import InputText from './form/fields/InputText';
 import FormContainer from './form/FormContainer';
-import {
-  Panel,
-  PanelContent,
-  PanelContentElement,
-  PanelContentElementColumn,
-  PanelSeparator,
-  PanelTitle,
-} from './panel/Panel';
+import Panel from './panel/Panel';
+import PanelContent from './panel/PanelContent';
+import PanelContentElement from './panel/PanelContentElement';
+import PanelContentElementColumn from './panel/PanelContentElementColumn';
+import PanelSeparator from './panel/PanelSeparator';
+import PanelTitle from './panel/PanelTitle';
 import Popin from './popin/Popin';
 import SortSelect from './sort/SortSelect';
 
