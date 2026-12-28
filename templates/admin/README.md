@@ -255,3 +255,88 @@ The [vite-plugin-content-security-policy](https://github.com/Coreoz/vite-plugin-
 The CSP configuration is defined in `./content-security-policy/csp-configuration.ts`, the plugin will
 - apply this configuration in the development server
 - create a file containing the CSP header to add to your Nginx/Apache file
+
+# Renovate
+
+[Renovate](https://docs.renovatebot.com/) keeps the project dependencies up to date by regularly opening merge
+requests (patch, minor and major updates, grouped for patch & minor, plus lock file maintenance and vulnerability
+alerts).
+
+What is already provided by the template:
+- `renovate.json` at the root of the project, which holds the Renovate configuration
+- in `.gitlab-ci.yml`: the `scheduled` stage and the `Renovate` job, which is only executed on scheduled pipelines
+  (or manually from the web UI)
+- in `.gitlab-ci.yml`: the `$CI_PIPELINE_SOURCE != "schedule"` rule on the other jobs, so that they are not executed
+  on scheduled pipelines
+
+Once the project is created, the following steps still have to be done manually.
+
+## Prerequisites
+
+Two personal access tokens are required: one for GitLab (so that Renovate can create branches and merge requests on
+the project) and one for GitHub (so that Renovate can read the changelogs and release notes of the dependencies
+hosted on GitHub).
+
+### GitLab Personal Access Token
+
+1. Open your GitLab instance, then `Preferences` > `Access tokens`
+   (on gitlab.com: <https://gitlab.com/-/user_settings/personal_access_tokens>)
+2. `Add a new token`, and name it after the project, for example `renovate-my-project`
+3. `Expiration date`: pick the longest duration allowed by the instance, and plan its renewal: an expired token
+   silently stops Renovate
+4. `Scopes`: check `api`
+5. `Create personal access token`, then copy the value: it is only displayed once
+
+The token must belong to a user with the `Maintainer` (or `Owner`) role on the project, otherwise Renovate will not
+be able to push branches nor open merge requests.
+
+### GitHub Personal Access Token
+
+1. Open <https://github.com/settings/tokens> > `Tokens (classic)` > `Generate new token (classic)`
+2. `Note`: name it after the project, for example `renovate-my-project`
+3. `Expiration`: pick a duration, and plan its renewal
+4. `Select scopes`: none is required, Renovate only reads public changelogs and release notes
+5. `Generate token`, then copy the value: it is only displayed once
+
+The GitHub token is not used to modify anything on GitHub: it only prevents Renovate from being rate limited while
+fetching the changelogs of the dependencies.
+
+## 1. Set the assignees and reviewers
+
+In `renovate.json`, replace the empty values of `assignees` and `reviewers` with your GitLab username (for example
+`jdoe`):
+
+```json
+"assignees": ["jdoe"],
+"reviewers": ["jdoe"],
+```
+
+## 2. Create the CI/CD variables
+
+In the GitLab repository: `Settings` > `CI/CD` > `Variables`, and add the two following variables, using the tokens
+created in the [prerequisites](#prerequisites):
+
+| Key                         | Value                                          | Visibility | Flags                       |
+|-----------------------------|------------------------------------------------|------------|-----------------------------|
+| `RENOVATE_GITHUB_COM_TOKEN` | the GitHub Personal Access Token               | `Masked`   | `Expand variable reference` |
+| `RENOVATE_GITLAB_TOKEN`     | the GitLab Personal Access Token               | `Masked`   | `Expand variable reference` |
+
+> Note: the `Renovate` job uses `RENOVATE_TOKEN: ${RENOVATE_GITLAB_TOKEN}`, so the GitLab token **must** be named
+> `RENOVATE_GITLAB_TOKEN`. Declaring it as `RENOVATE_TOKEN` would have no effect, since the job overrides it with an
+> empty value.
+
+## 3. Schedule the pipeline
+
+In the GitLab repository: `Build` > `Pipeline schedules` > `New schedule`, and set:
+- `Description`: `Renovate`
+- `Interval pattern`: `0 1 * * 1` (every Monday at 1:00 AM)
+- `Cron timezone`: `Paris`
+- `Target branch`: the development branch of the project (for example `develop` or `main`, depending on the
+  branching strategy of the project)
+- `Activated`: checked
+
+## 4. Check that it works
+
+The `Renovate` job can be run manually to test the configuration: `Build` > `Pipelines` > `Run pipeline` (the job is
+then `manual` in the `scheduled` stage). The job is declared with `allow_failure: true`, so a failing run does not
+block the pipeline. The Renovate logs are available in the job output (`LOG_LEVEL: debug`).
