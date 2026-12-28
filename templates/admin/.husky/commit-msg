@@ -1,0 +1,2 @@
+# Quotes around $1 are needed when working with git worktree because the path is an absolute one
+yarn commitlint --edit "$1"
