@@ -1,7 +1,7 @@
 import { getGlobalInstance } from 'plume-ts-di';
 import { useObservable } from 'micro-observables';
 import { Locale } from '@lib/locale-resolver/LocaleResolver';
-import LocaleSelector from '@components/theme/LocaleSelector';
+import LocaleSelector from '@theme/locale-selector/LocaleSelector';
 import LocaleService from '@i18n/locale/LocaleService';
 import Header from '@theme/header/Header';
 

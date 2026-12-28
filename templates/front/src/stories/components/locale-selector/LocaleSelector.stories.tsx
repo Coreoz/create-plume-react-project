@@ -1,4 +1,4 @@
-import LocaleSelector from '@components/theme/LocaleSelector';
+import LocaleSelector from '@theme/locale-selector/LocaleSelector';
 import { Locale } from '@lib/locale-resolver/LocaleResolver';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -8,8 +8,6 @@ const meta: Meta<typeof LocaleSelector> = {
   parameters: {
     layout: 'centered',
   },
-  // This component will have an automatically generated Autodocs entry:
-  // https://storybook.js.org/docs/react/writing-docs/autodocs
   tags: ['autodocs'],
   argTypes: {
     availableLocales: { control: 'object' },
@@ -27,8 +25,6 @@ export const Default: Story = {
   args: {
     availableLocales: [LOCAL_FR, LOCAL_EN],
     currentLocale: LOCAL_FR,
-    // Note: You no longer need to manually console.log if you use the 'action' in argTypes.
-    // Storybook will automatically intercept this if it's passed as an arg.
   },
 };
 

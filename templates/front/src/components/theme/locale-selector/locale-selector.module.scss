@@ -1,0 +1,38 @@
+.locale-selector {
+  display: flex;
+  align-items: center;
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: $spacer-2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__current {
+    color: $text-black;
+    font-weight: 600;
+  }
+
+  &__button {
+    padding: $spacer-1 $spacer-2;
+    border: 1px solid $separator-color;
+    border-radius: $border-radius-3;
+    background-color: $white;
+    color: $primary-color;
+    font-family: inherit;
+    font-size: $font-size-normal;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $primary-color;
+    }
+  }
+}
