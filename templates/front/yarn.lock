@@ -4992,6 +4992,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"caniuse-lite@npm:*":
+  version: 1.0.30001820
+  resolution: "caniuse-lite@npm:1.0.30001820"
+  checksum: 10/3388a00f7fbe9c3c2287293bc83562f74090bd700953ae838ee11d1c5a8024b3d196292eb481fe6bd2f991b5da7b3d948c66b70b20823e6516be2ed47396b818
+  languageName: node
+  linkType: hard
+
 "caniuse-lite@npm:^1.0.30001265, caniuse-lite@npm:^1.0.30001646, caniuse-lite@npm:^1.0.30001688":
   version: 1.0.30001766
   resolution: "caniuse-lite@npm:1.0.30001766"
