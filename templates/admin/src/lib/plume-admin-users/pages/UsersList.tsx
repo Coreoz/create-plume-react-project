@@ -11,7 +11,7 @@ import {
   SearchResultsHead,
   SearchResultsList,
 } from '@components/layout/search/SearchLayout';
-import { ActionButton } from '@components/theme/action/Actions';
+import Button from '@theme/action/button/Button';
 import useMessages, { Messages } from '@i18n/hooks/messagesHook';
 import ActionStyle from '@lib/plume-admin-theme/action/ActionStyle';
 import {
@@ -182,9 +182,9 @@ export default function UsersList(
               hasMore
               && (
                 <SearchResultsActions>
-                  <ActionButton onClick={onDisplayMore} variant="outlined">
+                  <Button onClick={onDisplayMore} color="primary" style="outlined">
                     {messages.action.display_more}
-                  </ActionButton>
+                  </Button>
                 </SearchResultsActions>
               )
             }

@@ -1,6 +1,7 @@
 import { Options } from '@swc/core';
 import react from '@vitejs/plugin-react-swc';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { defineConfig, PluginOption } from 'vite';
 import {
   cspConfigurationFileGenerationPlugin,
@@ -11,6 +12,8 @@ import {
   cspRules,
   ENVIRONMENTS,
 } from './content-security-policy/csp-configuration.ts';
+
+const rootDir: string = path.dirname(fileURLToPath(import.meta.url));
 
 const vitePlugins: PluginOption[] = [];
 
@@ -75,12 +78,13 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@scssVariables': path.resolve(import.meta.dirname, 'assets/scss/variables'),
-      '@api': path.resolve(import.meta.dirname, 'src/api'),
-      '@components': path.resolve(import.meta.dirname, 'src/components'),
-      '@i18n': path.resolve(import.meta.dirname, 'src/i18n'),
-      '@lib': path.resolve(import.meta.dirname, 'src/lib'),
-      '@services': path.resolve(import.meta.dirname, 'src/services'),
+      '@scssVariables': path.resolve(rootDir, 'assets/scss/variables'),
+      '@api': path.resolve(rootDir, 'src/api'),
+      '@components': path.resolve(rootDir, 'src/components'),
+      '@theme': path.resolve(rootDir, 'src/components/theme'),
+      '@i18n': path.resolve(rootDir, 'src/i18n'),
+      '@lib': path.resolve(rootDir, 'src/lib'),
+      '@services': path.resolve(rootDir, 'src/services'),
     },
   },
 });

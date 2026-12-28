@@ -1,7 +1,7 @@
 import classNames from '@lib/class-names/ClassNames';
 import { ListItemAction, ListItemProps } from '@lib/plume-admin-theme/list/ListProps';
+import { ActionsContainer } from '@theme/action/container/ActionContainer';
 import { Icon, IconButton } from '@mui/material';
-import { ActionsContainer } from '../action/Actions';
 
 import scss from './list.module.scss';
 
@@ -24,7 +24,7 @@ function ListItem(
       {
         (actions?.length > 0)
         && (
-          <ActionsContainer className={scss.actions}>
+          <ActionsContainer className={scss.actions} position="end">
             {
               actions.map((action: ListItemAction) => (
                 <IconButton

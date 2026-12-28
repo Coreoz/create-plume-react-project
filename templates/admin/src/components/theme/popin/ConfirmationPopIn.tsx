@@ -1,8 +1,8 @@
 import {
   ConfirmationPopInProps,
 } from '@lib/plume-admin-theme/popin/PopinProps';
-import ActionStyle from '@lib/plume-admin-theme/action/ActionStyle';
-import { ActionButton, ActionsContainer } from '../action/Actions';
+import Button from '@theme/action/button/Button';
+import { ActionsContainer } from '@theme/action/container/ActionContainer';
 import Popin from './Popin';
 
 import scss from './popin.module.scss';
@@ -35,20 +35,21 @@ export default function ConfirmationPopIn({
       <div className={scss.popin_body}>
         <span>{message}</span>
       </div>
-      <ActionsContainer className={scss.actions}>
-        <ActionButton
-          style={ActionStyle.DANGER}
-          variant="outlined"
+      <ActionsContainer className={scss.actions} position="end">
+        <Button
+          color="danger"
+          style="outlined"
           onClick={onCancel.action}
         >
           {onCancel.title}
-        </ActionButton>
-        <ActionButton
-          style={ActionStyle.PRIMARY}
+        </Button>
+        <Button
+          color="primary"
+          style="filled"
           onClick={onConfirm.action}
         >
           {onConfirm.title}
-        </ActionButton>
+        </Button>
       </ActionsContainer>
     </Popin>
   );

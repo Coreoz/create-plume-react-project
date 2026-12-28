@@ -31,6 +31,9 @@
       "@components/*": [
         "./src/components/*"
       ],
+      "@theme/*": [
+        "./src/components/theme/*"
+      ],
       "@i18n/*": [
         "./src/i18n/*"
       ],

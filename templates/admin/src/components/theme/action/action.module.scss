@@ -1,0 +1,179 @@
+.action {
+  $action-border-radius-roundish: 20px;
+  $action-secondary-font-family: $base-font-family;
+  --action-color: #{$primary-color};
+  --action-text-color: #{$white};
+
+  position: relative;
+  gap: $spacer-2;
+  font-family: $base-font-family;
+  font-size: $font-size-normal;
+  text-decoration: none;
+
+  &__label {
+    font-family: inherit;
+
+    &--loading {
+      visibility: hidden;
+    }
+  }
+
+  &__loading-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &__loading-progress-circle {
+    width: 20px;
+    height: 20px;
+  }
+
+  // Colors
+  &.action--primary {
+    --action-color: #{$primary-color};
+    --action-text-color: #{$white};
+  }
+
+  &.action--secondary {
+    --action-color: #{$secondary-color};
+    --action-text-color: #{$white};
+  }
+
+  &.action--tertiary {
+    --action-color: #{$tertiary-color};
+    --action-text-color: #{$white};
+  }
+
+  &.action--danger {
+    --action-color: #{$red-danger};
+    --action-text-color: #{$white};
+  }
+
+  &.action--success {
+    --action-color: #{$success-color};
+    --action-text-color: #{$white};
+  }
+
+  &.action--muted {
+    --action-color: #{$gray};
+    --action-text-color: #{$white};
+  }
+
+  &.action--dark {
+    --action-color: #{$text-black};
+    --action-text-color: #{$white};
+  }
+
+  &.action--white {
+    --action-color: #{$white};
+    --action-text-color: #{$text-black};
+  }
+
+  // Styles
+  &.action--filled {
+    border: 1px solid var(--action-color);
+    background-color: var(--action-color);
+    color: var(--action-text-color);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--action-color), #000000 10%);
+    }
+  }
+
+  &.action--outlined {
+    border: 1px solid var(--action-color);
+    background-color: #{$white};
+    color: var(--action-color);
+
+    &:hover {
+      background-color: #{$white};
+    }
+  }
+
+  &.action--outlined-transparent {
+    border: 1px solid var(--action-color);
+    background-color: transparent;
+    color: var(--action-color);
+  }
+
+  &.action--no-border {
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--action-color);
+    padding: 0;
+  }
+
+  &.action--transparent {
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--action-color);
+  }
+
+  // Shapes
+  &.action--roundish {
+    border-radius: $action-border-radius-roundish;
+  }
+
+  &.action--squarish {
+    border-radius: $border-radius-8;
+  }
+
+  &.action--square {
+    width: $button-height;
+    height: $button-height;
+    padding: 0;
+  }
+
+  &.action--circle {
+    width: $button-height;
+    height: $button-height;
+    border-radius: $border-radius-circle;
+    padding: 0;
+  }
+
+  // Fonts
+  &.action--main-font {
+    font-family: $base-font-family;
+  }
+
+  &.action--secondary-font {
+    font-family: $action-secondary-font-family;
+  }
+
+  // Order
+  &.action--normal {
+    flex-direction: row;
+  }
+
+  &.action--inverted {
+    flex-direction: row-reverse;
+  }
+
+  // Decorations
+  &.action--underlined {
+    text-decoration: underline;
+  }
+
+  &.action--italic {
+    font-style: italic;
+  }
+
+  // States
+  &.action--disabled {
+    --action-color: #{$gray-light};
+    --action-text-color: #{$white};
+
+    cursor: not-allowed;
+  }
+
+  &.action--loading {
+    cursor: progress;
+  }
+}

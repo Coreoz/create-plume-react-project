@@ -1,4 +1,4 @@
-import { ActionsContainer } from '@components/theme/action/Actions';
+import { ActionsContainer } from '@theme/action/container/ActionContainer';
 import List from '@components/theme/list/List';
 import ListHead from '@components/theme/list/ListHead';
 import { PanelContent } from '@components/theme/panel/Panel';

@@ -1,0 +1,45 @@
+.actions-container {
+  display: flex;
+  max-width: 100%;
+
+  &__content {
+    display: flex;
+    flex: 1;
+    gap: $spacer-2;
+    align-items: center;
+    justify-content: center;
+
+    &--default {
+      width: 100%;
+    }
+
+    &--fit-content {
+      flex: 0 1 auto;
+      width: fit-content;
+    }
+
+    &--end {
+      justify-content: flex-end;
+    }
+
+    &--center {
+      justify-content: center;
+    }
+
+    &--start {
+      justify-content: flex-start;
+    }
+
+    &--column {
+      flex-direction: column;
+    }
+
+    &--row {
+      flex-direction: row;
+    }
+
+    &--align-stretch {
+      align-items: stretch;
+    }
+  }
+}

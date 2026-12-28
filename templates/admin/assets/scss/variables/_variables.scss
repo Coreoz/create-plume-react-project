@@ -1,3 +1,5 @@
+@use 'colors' as *;
+
 // fonts
 $base-font-family: 'Roboto', sans-serif;
 $base-font-size: 14px;
@@ -6,24 +8,8 @@ $font-size-big: 18px;
 $font-weight-normal: normal;
 $font-weight-bold: 600;
 
-// colors
-$background-color: #eeeeee;
-$separator-color: #dddddd;
-
-$primary-color: #1469b3;
-$secondary-color: #df623b;
-$red-danger: #da1d36;
-$active-background-color: #e3ebf2;
-
 $navigation-width-open: 240px;
 $navigation-width-close: 100px;
-
-$gray-lighter: #f5f5f5;
-$gray-lighter-border: #e5e3e3;
-$gray-light: #cdcdcd;
-$gray: #bcbcbc;
-$gray-text: #ababab;
-$gray-dark: #444444;
 
 // font-size
 $font-size-mini: 0.4rem;

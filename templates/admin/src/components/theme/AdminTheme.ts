@@ -35,9 +35,13 @@ import {
   FilterMenuProps,
 } from '@lib/plume-search/filters/FilterTypes';
 import { SortSelectProps } from '@lib/plume-search/sorts/SortTypes';
+import {
+  LegacyActionButton,
+  LegacyActionLink,
+  LegacyActionsContainer,
+} from '@theme/action/LegacyActionAdapter';
 import { ReactNode } from 'react';
 import { FieldValues } from 'react-hook-form';
-import { ActionButton, ActionLink, ActionsContainer } from './action/Actions';
 import FormField from './form/fields/FormField';
 import InputSelect from './form/fields/InputSelect';
 import InputText from './form/fields/InputText';
@@ -56,11 +60,11 @@ import SortSelect from './sort/SortSelect';
 export default class AdminTheme implements PlumeAdminTheme {
   // actions
 
-  actionsContainer: (props: ActionContainerProps) => ReactNode = ActionsContainer;
+  actionsContainer: (props: ActionContainerProps) => ReactNode = LegacyActionsContainer;
 
-  actionButton: (props: ActionButtonProps) => ReactNode = ActionButton;
+  actionButton: (props: ActionButtonProps) => ReactNode = LegacyActionButton;
 
-  actionLink: (props: ActionLinkProps) => ReactNode = ActionLink;
+  actionLink: (props: ActionLinkProps) => ReactNode = LegacyActionLink;
 
   // layout
 
