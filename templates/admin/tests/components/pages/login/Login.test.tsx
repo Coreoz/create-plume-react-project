@@ -32,7 +32,7 @@ describe('Login', () => {
     installI18nModule(injector);
     configureGlobalInjector(injector);
 
-    server.listen({ onUnhandledRequest: 'error' });
+    server.listen({ onUnhandledFrame: 'error' });
   });
 
   // Clean up after tests

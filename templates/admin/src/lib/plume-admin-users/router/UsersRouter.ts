@@ -1,5 +1,8 @@
 import {
-  createGroup, createRouter, defineRoute, param,
+  createGroup,
+  createRouter,
+  defineRoute,
+  param,
 } from 'type-route';
 
 export type UsersRouteUpdate = {

@@ -1,5 +1,7 @@
 import {
-  RefObject, useEffect, useRef,
+  RefObject,
+  useEffect,
+  useRef,
 } from 'react';
 
 /**

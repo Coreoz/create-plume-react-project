@@ -1,7 +1,10 @@
 import LoggerService from '@lib/frontend-logging/services/LoggerService.ts';
 import { HttpMethod, HttpRequest } from 'simple-http-request-builder';
 import {
-  createHttpFetchRequest, defaultJsonFetchClient, fetchClient, HttpPromise,
+  createHttpFetchRequest,
+  defaultJsonFetchClient,
+  fetchClient,
+  HttpPromise,
 } from 'simple-http-rest-client';
 
 const apiBaseUrl: string = `${window.location.protocol}//${window.location.host}/api`;

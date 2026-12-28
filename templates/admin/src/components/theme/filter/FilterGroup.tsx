@@ -2,7 +2,10 @@ import CheckboxFilter from '@components/theme/filter/CheckboxFilter';
 import Filter from '@components/theme/filter/Filter';
 import RadioFilter from '@components/theme/filter/RadioFilter';
 import {
-  CheckboxFilterProps, FilterGroupOption, FilterGroupProps, RadioFilterProps,
+  CheckboxFilterProps,
+  FilterGroupOption,
+  FilterGroupProps,
+  RadioFilterProps,
 } from '@lib/plume-search/filters/FilterTypes';
 
 import scss from './filter-menu.module.scss';

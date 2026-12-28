@@ -5,8 +5,7 @@ import ApiHttpClient from './ApiHttpClient';
 import PlumeAdminHttpClient from '@lib/plume-admin-api/PlumeHttpClient';
 
 export default class ApiHttpClientAuthenticated implements PlumeAdminHttpClient {
-  constructor(private readonly httpClient: ApiHttpClient,
-    private readonly sessionService: SessionService) {
+  constructor(private readonly httpClient: ApiHttpClient, private readonly sessionService: SessionService) {
   }
 
   /**

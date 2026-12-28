@@ -43,7 +43,11 @@ export function useOnClickSubscriber() {
  * @param children The MenuItem children
  */
 export default function DropdownMenu({
-  id, icon, label, subscribeOnClick, children,
+  id,
+  icon,
+  label,
+  subscribeOnClick,
+  children,
 }: DropdownMenuType) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 

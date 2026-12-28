@@ -16,8 +16,7 @@ export default function Home() {
   useEffect(() => {
     loader.monitor(sampleService
       .sayHello('World')
-      .then(setSample),
-    );
+      .then(setSample));
   }, []);
 
   return (

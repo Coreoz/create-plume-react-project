@@ -1,5 +1,8 @@
 import {
-  AdminUserDetails, CreationDateOption, UserSearch, UserSort,
+  AdminUserDetails,
+  CreationDateOption,
+  UserSearch,
+  UserSort,
 } from '@lib/plume-admin-users/api/AdminUserTypes';
 import filterFunctions from '@lib/plume-search/filters/FilterFunctions';
 import sortFunctions from '@lib/plume-search/sorts/SortFunctions';
