@@ -3,8 +3,7 @@ import { useObservable } from 'micro-observables';
 import { Locale } from '@lib/locale-resolver/LocaleResolver';
 import LocaleSelector from '@components/theme/LocaleSelector';
 import LocaleService from '@i18n/locale/LocaleService';
-
-import scss from './header.module.scss';
+import Header from '@theme/header/Header';
 
 function LocaleSelectorContainer() {
   const localeService: LocaleService = getGlobalInstance(LocaleService);
@@ -19,10 +18,10 @@ function LocaleSelectorContainer() {
   );
 }
 
-export default function Header() {
+export default function AppHeader() {
   return (
-    <header id={scss.mainHeader}>
+    <Header>
       <LocaleSelectorContainer />
-    </header>
+    </Header>
   );
 }

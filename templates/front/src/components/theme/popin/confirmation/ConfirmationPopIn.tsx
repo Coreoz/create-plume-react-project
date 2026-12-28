@@ -32,7 +32,7 @@ export default function ConfirmationPopIn(
         onCancel.action();
       }}
     >
-      <PopinBody className={scss['confirmation-popin__message']}>
+      <PopinBody className={scss.confirmationPopinMessage}>
         {message}
       </PopinBody>
       <PopinFooter>

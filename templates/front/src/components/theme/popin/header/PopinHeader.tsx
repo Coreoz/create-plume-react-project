@@ -14,11 +14,11 @@ export default function PopinHeader(
   }: Readonly<PopinHeaderProps>,
 ) {
   return (
-    <div className={classNames(scss['popin-header'], className)}>
+    <div className={classNames(scss.popinHeader, className)}>
       {
         onClose
         && (
-          <div className={scss['popin-header__close']}>
+          <div className={scss.popinHeaderClose}>
             <Button
               icon="close"
               style="no-border"
@@ -29,10 +29,10 @@ export default function PopinHeader(
           </div>
         )
       }
-      <h1 className={scss['popin-header__title']}>{title}</h1>
+      <h1 className={scss.popinHeaderTitle}>{title}</h1>
       {
         subtitle
-        && <p className={scss['popin-header__subtitle']}>{subtitle}</p>
+        && <p className={scss.popinHeaderSubtitle}>{subtitle}</p>
       }
       {children}
     </div>

@@ -22,7 +22,7 @@ export const buildActionClassnames = (
   scss[`action--${order}`],
   ...decorations.map((decoration: ActionDecoration): string => scss[`action--${decoration}`]),
   shape !== undefined ? scss[`action--${shape}`] : undefined,
-  disabled ? scss['action--disabled'] : undefined,
+  disabled ? scss.actionDisabled : undefined,
 );
 
 export const actionLabelClassnames = (): string => classNames(

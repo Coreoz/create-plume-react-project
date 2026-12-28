@@ -23,12 +23,12 @@ export default function BasePopin(
 
   return (
     <div
-      className={classNames(scss['base-popin'], className)}
+      className={classNames(scss.basePopin, className)}
       onClick={handleOverlayClick}
       role="presentation"
     >
       <div
-        className={scss['base-popin__container']}
+        className={scss.basePopinContainer}
         role="dialog"
         aria-modal="true"
       >

@@ -9,7 +9,7 @@ export default function PopinFooter(
   }: Readonly<PopinFooterProps>,
 ) {
   return (
-    <div className={classNames(scss['popin-footer'], className)}>
+    <div className={classNames(scss.popinFooter, className)}>
       {children}
     </div>
   );

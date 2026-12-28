@@ -9,7 +9,7 @@ export default function PopinBody(
   }: Readonly<PopinBodyProps>,
 ) {
   return (
-    <div className={classNames(scss['popin-body'], className)}>
+    <div className={classNames(scss.popinBody, className)}>
       {children}
     </div>
   );
