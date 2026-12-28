@@ -135,7 +135,8 @@ export default function UsersEdit(
           notifySuccess(messages.message.changes_saved);
           usersRoutes[ROUTE_USERS]().push();
         })
-        .catch((httpError: HttpError) => notifyHttpError(httpError)));
+        .catch((httpError: HttpError) => notifyHttpError(httpError)),
+    );
   };
 
   const onDeleteUser = (idUser: string) => {
@@ -212,7 +213,8 @@ export default function UsersEdit(
               ([roleId, roleName]: [string, string]) => ({
                 value: roleId,
                 label: roleName,
-              }))
+              }),
+            )
           }
         />
         <PanelSeparator />

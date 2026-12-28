@@ -43,9 +43,12 @@ function useInMemoryPaginatedSearch<TData, TFilter, TSort extends string>(
     pagination.setPage(page);
     const filteredElements: TData[] = data
       .filter((value: TData) => options?.filter?.isElementDisplayed(value, options?.filter?.values) ?? true)
-      .sort((value: TData, compared: TData) => (options?.sort
-        ? (options.sort.sortElement[options.sort.value.id](value, compared, options.sort.value.desc) ?? 0)
-        : 0),
+      .sort(
+        (value: TData, compared: TData) => (
+          options?.sort
+            ? (options.sort.sortElement[options.sort.value.id](value, compared, options.sort.value.desc) ?? 0)
+            : 0
+        ),
       );
 
     setTotalElements(filteredElements.length);
@@ -57,7 +60,8 @@ function useInMemoryPaginatedSearch<TData, TFilter, TSort extends string>(
           (page - 1) * pagination.pageSize,
           page * pagination.pageSize,
         ),
-      ]);
+      ],
+    );
   };
 
   useEffect(() => {

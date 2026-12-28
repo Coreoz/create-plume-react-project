@@ -28,6 +28,10 @@ configureGlobalInjector(injector);
 // dayjs
 initializeLocalizedDate(injector.getInstance(LocaleService));
 
+// Initialiser le système de logging avec batching
+// TODO [logger]: uncomment to activate logging
+// initializeBatchedLogging();
+
 const reactApp: JSX.Element = (
   <StrictMode>
     <App />

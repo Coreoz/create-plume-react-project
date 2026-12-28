@@ -1,6 +1,9 @@
 import useNotification, { PlumeNotification } from '@lib/plume-notification/NotificationHook';
 import {
-  Page, PaginationParamsType, PaginationType, PaginatedSearch,
+  Page,
+  PaginationParamsType,
+  PaginationType,
+  PaginatedSearch,
 } from '@lib/plume-search/SearchTypes';
 import { SortOption } from '@lib/plume-search/sorts/SortTypes';
 import { useEffect, useState } from 'react';

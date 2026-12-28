@@ -1,5 +1,9 @@
 import {
-  DependencyList, RefObject, useEffect, useRef, useState,
+  DependencyList,
+  RefObject,
+  useEffect,
+  useRef,
+  useState,
 } from 'react';
 import { DataLoader } from './observableLoaderHook';
 import useLoader, { LoaderState, LoadingPromise } from './promiseLoaderHook';

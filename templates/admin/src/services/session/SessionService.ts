@@ -1,6 +1,6 @@
+import SessionApi, { SessionCredentials } from '@api/session/SessionApi';
 import { IdlenessDetector, JwtSessionManager, RefreshableJwtToken } from 'browser-user-session';
 import { Scheduler } from 'simple-job-scheduler';
-import SessionApi, { SessionCredentials } from '@api/session/SessionApi';
 import Permission from './Permission';
 import { UserWithExpiration } from './User';
 
@@ -43,8 +43,8 @@ export default class SessionService {
   }
 
   hasPermission(permission: Permission) {
-    return this.jwtSessionManager.getCurrentUser().select((user?: UserWithExpiration) => (
-      user?.permissions.includes(permission) ?? false),
+    return this.jwtSessionManager.getCurrentUser().select(
+      (user?: UserWithExpiration) => (user?.permissions.includes(permission) ?? false),
     );
   }
 

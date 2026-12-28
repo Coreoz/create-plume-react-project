@@ -8,9 +8,14 @@ export type PopinProps = {
   children?: ReactNode,
 };
 
-export function Popin({
-  children, zIndex, height, width,
-}: PopinProps) {
+export function Popin(
+  {
+    children,
+    zIndex,
+    height,
+    width,
+  }: PopinProps,
+) {
   return (
     <div className={scss.popin} style={{ zIndex: zIndex ?? 100 }}>
       <div className={scss.popinContainer} style={{ height, width }}>

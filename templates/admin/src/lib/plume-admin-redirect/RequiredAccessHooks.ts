@@ -1,5 +1,8 @@
 import {
-  Ref, useCallback, useEffect, useRef,
+  Ref,
+  useCallback,
+  useEffect,
+  useRef,
 } from 'react';
 import {
   consumeRedirectUrl,

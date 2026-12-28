@@ -4,9 +4,14 @@ import { ListHeadProps } from '@lib/plume-admin-theme/list/ListProps';
 
 import scss from './list-head.module.scss';
 
-function ListHead({
-  title, isLoading, className, children,
-}: Readonly<ListHeadProps>) {
+function ListHead(
+  {
+    title,
+    isLoading,
+    className,
+    children,
+  }: Readonly<ListHeadProps>,
+) {
   const { messages } = useMessages();
   return (
     <header className={classNames(scss.listHead, className)}>

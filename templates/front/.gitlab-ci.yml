@@ -1,3 +1,8 @@
+stages:
+  - build
+  - analysis
+  - scheduled
+
 # This can be removed if you are not using AppServer
 .before_script_template:
   before_script:
@@ -7,10 +12,13 @@
 
 Front UI build:
   extends: .before_script_template
+  stage: build
   script:
     - yarn install
     # CI=false : avoid warnings to be treated as errors
     - CI=false yarn typescript
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
   tags:
     - yarn
 
@@ -19,7 +27,11 @@ ESlint analyze:
   # Run when
   # - the pipeline is triggered by a merge request event and there are changes in the src directory
   # - the pipeline is triggered by a new commit on the default branch and there are changes in the src directory
+  stage: analysis
   rules:
+    # Never run on scheduled pipelines (the Renovate pipeline)
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       changes:
         - src/**/*
@@ -40,8 +52,33 @@ ESlint analyze:
 
 SonarQube analyze front UI:
   extends: .before_script_template
+  stage: analysis
   script:
     - yarn && yarn coverage --passWithNoTests
     - sonar-scanner -D project.settings=sonar-project-frontend.properties
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
   tags:
     - sonar
+
+Renovate:
+  stage: scheduled
+  image: renovate/renovate:43.288
+  tags:
+    - docker
+  variables:
+    RENOVATE_PLATFORM: gitlab
+    RENOVATE_TOKEN: ${RENOVATE_GITLAB_TOKEN}
+    GITHUB_COM_TOKEN: ${RENOVATE_GITHUB_COM_TOKEN}
+    RENOVATE_ENDPOINT: $CI_API_V4_URL
+    RENOVATE_REPOSITORIES: $CI_PROJECT_PATH
+    LOG_FILE: renovate-log.ndjson
+    LOG_LEVEL: debug
+  script:
+    - renovate
+  rules:
+    # Executed only on 'schedule' or manually 'web'
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: manual
+  allow_failure: true

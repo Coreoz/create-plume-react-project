@@ -15,7 +15,8 @@ export default function InputSelect(
     disabled,
     required,
     errorMessageMapping,
-  }: Readonly<InputSelectProps>) {
+  }: Readonly<InputSelectProps>,
+) {
   const { parseError } = useFormErrorParser({ errorMapping: errorMessageMapping });
   return (
     <SelectElement

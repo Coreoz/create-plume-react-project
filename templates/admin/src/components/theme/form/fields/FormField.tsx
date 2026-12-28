@@ -18,7 +18,10 @@ import scss from './form-input.module.scss';
  * If you need to create your own input, use this component to wrap it
  */
 export default function FormField({
-  name, children, errorMessageMapping, error,
+  name,
+  children,
+  errorMessageMapping,
+  error,
 }: Readonly<FormFieldProps>) {
   const { parseError } = useFormErrorParser({ errorMapping: errorMessageMapping });
 

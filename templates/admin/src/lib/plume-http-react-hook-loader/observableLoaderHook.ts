@@ -104,7 +104,8 @@ type LoadableData = {
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function useObservableLoaderConfigurable<T extends ObservableDataHandler<any>[]>(
-  config: ObservableLoaderConfig<T>): DataLoader<unknown[]> {
+  config: ObservableLoaderConfig<T>,
+): DataLoader<unknown[]> {
   // first check the data loaded status
   const allDataLoadable: LoadableData[] = config
     .observableSources

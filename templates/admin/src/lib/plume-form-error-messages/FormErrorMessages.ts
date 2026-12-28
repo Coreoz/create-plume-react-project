@@ -2,7 +2,9 @@ import { MessageResolver } from '@lib/plume-messages/MessageResolver';
 import { FieldError } from 'react-hook-form';
 
 export function formErrorToMessage(
-  messageResolver: MessageResolver, error: FieldError, errorMapping?: (error: FieldError) => string | undefined,
+  messageResolver: MessageResolver,
+  error: FieldError,
+  errorMapping?: (error: FieldError) => string | undefined,
 ): string {
   if (errorMapping) {
     const errorMappingMessage: string | undefined = errorMapping(error);

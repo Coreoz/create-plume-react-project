@@ -1,0 +1,51 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":enableVulnerabilityAlertsWithLabel('security')",
+    ":pinDevDependencies",
+    "mergeConfidence:all-badges"
+  ],
+  "patch": {
+    "enabled": true
+  },
+  "minor": {
+    "enabled": true
+  },
+  "major": {
+    "enabled": true
+  },
+  "labels": ["dependencies", "renovate"],
+  "ignoreDeps": ["pdfjs-dist"],
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "NPM Dependencies (patch & minor updates)"
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "matchDatasources": ["gitlab-tags"],
+      "enabled": false
+    }
+  ],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "postUpdateOptions": ["yarnDedupeFewer"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "timezone": "Europe/Paris",
+  "automerge": false,
+  "assignees": [""],
+  "reviewers": [""],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "commitBody": "Updated dependencies: {{updatedDeps}}",
+  "commitBodyTable": true
+}
+

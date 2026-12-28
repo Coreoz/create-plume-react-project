@@ -15,7 +15,10 @@ import { ActionButton } from '@components/theme/action/Actions';
 import useMessages, { Messages } from '@i18n/hooks/messagesHook';
 import ActionStyle from '@lib/plume-admin-theme/action/ActionStyle';
 import {
-  AdminUserDetails, CreationDateOption, UserSearch, UserSort,
+  AdminUserDetails,
+  CreationDateOption,
+  UserSearch,
+  UserSort,
 } from '@lib/plume-admin-users/api/AdminUserTypes';
 import UserTile from '@lib/plume-admin-users/components/UserTile';
 import { isUserDisplayed, sortUser } from '@lib/plume-admin-users/pages/UsersSearch';

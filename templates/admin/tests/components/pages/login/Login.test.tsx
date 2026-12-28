@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { http, HttpHandler, HttpResponse } from 'msw';
-import { setupServer, SetupServerApi } from 'msw/node';
+import { setupServer, SetupServer } from 'msw/node';
 import { configureGlobalInjector, Injector } from 'plume-ts-di';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import Login from '../../../../src/components/features/login/Login';
@@ -22,7 +22,7 @@ const restHandlers: HttpHandler[] = [
   }),
 ];
 
-const server: SetupServerApi = setupServer(...restHandlers);
+const server: SetupServer = setupServer(...restHandlers);
 
 describe('Login', () => {
   // Set up DI and mock server
@@ -32,7 +32,7 @@ describe('Login', () => {
     installI18nModule(injector);
     configureGlobalInjector(injector);
 
-    server.listen({ onUnhandledRequest: 'error' });
+    server.listen({ onUnhandledFrame: 'error' });
   });
 
   // Clean up after tests

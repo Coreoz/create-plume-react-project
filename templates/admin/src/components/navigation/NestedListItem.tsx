@@ -22,7 +22,11 @@ type NestedItemProps = {
 
 function NestedListItem(
   {
-    icon, label, opened, children, drawerOpen,
+    icon,
+    label,
+    opened,
+    children,
+    drawerOpen,
   }: NestedItemProps,
 ) {
   const [isItemOpened, toggleItemOpening] = useToggle(opened ?? true);
