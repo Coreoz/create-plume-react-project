@@ -1,11 +1,12 @@
-import Filter from '@components/theme/filter/Filter';
-import FilterGroup from '@components/theme/filter/FilterGroup';
-import FilterMenu from '@components/theme/filter/FilterMenu';
-import FilterInputSearch from '@components/theme/filter/inputsearch/FilterInputSearch';
-import InputPassword from '@components/theme/form/fields/InputPassword';
-import DefaultListHead from '@components/features/list/DefaultListHead.tsx';
+import DefaultFilter from '@components/features/filter/DefaultFilter.tsx';
+import DefaultFilterGroup from '@components/features/filter/DefaultFilterGroup.tsx';
+import DefaultFilterInputSearch from '@components/features/filter/DefaultFilterInputSearch.tsx';
+import DefaultFilterMenu from '@components/features/filter/DefaultFilterMenu.tsx';
 import DefaultList from '@components/features/list/DefaultList.tsx';
-import ListItem from '@components/theme/list/ListItem';
+import DefaultListHead from '@components/features/list/DefaultListHead.tsx';
+import DefaultSortSelect from '@components/features/sort/DefaultSortSelect.tsx';
+import InputPassword from '@components/theme/form/fields/InputPassword';
+import ListItem from '@theme/list/item/ListItem';
 import ConfirmationPopIn from '@components/theme/popin/confirmation/ConfirmationPopIn';
 import {
   ActionButtonProps,
@@ -53,7 +54,6 @@ import PanelContentElementColumn from './panel/PanelContentElementColumn';
 import PanelSeparator from './panel/PanelSeparator';
 import PanelTitle from './panel/title/PanelTitle';
 import Popin from './popin/Popin';
-import SortSelect from './sort/SortSelect';
 
 export default class AdminTheme implements PlumeAdminTheme {
   // actions
@@ -107,15 +107,15 @@ export default class AdminTheme implements PlumeAdminTheme {
 
   // filters
 
-  filterMenu: (props: FilterMenuProps) => ReactNode = FilterMenu;
+  filterMenu: (props: FilterMenuProps) => ReactNode = DefaultFilterMenu;
 
-  filter: (props: FilterContainerProps) => ReactNode = Filter;
+  filter: (props: FilterContainerProps) => ReactNode = DefaultFilter;
 
-  filterGroup: (props: FilterGroupProps) => ReactNode = FilterGroup;
+  filterGroup: (props: FilterGroupProps) => ReactNode = DefaultFilterGroup;
 
-  filterInputSearch: (props: FilterInputSearchProps) => ReactNode = FilterInputSearch;
+  filterInputSearch: (props: FilterInputSearchProps) => ReactNode = DefaultFilterInputSearch;
 
   // sort
 
-  sortSelect: <S extends string>(props: SortSelectProps<S>) => ReactNode = SortSelect;
+  sortSelect: <S extends string>(props: SortSelectProps<S>) => ReactNode = DefaultSortSelect;
 }

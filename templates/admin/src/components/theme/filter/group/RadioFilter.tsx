@@ -1,5 +1,14 @@
-import { RadioFilterProps } from '@lib/plume-search/filters/FilterTypes';
-import { Radio, FormControlLabel } from '@mui/material';
+import { FormControlLabel, Radio, RadioProps } from '@mui/material';
+
+export type RadioFilterComponentProps = {
+  label: string,
+  value: string,
+  disabled?: boolean,
+  className?: string,
+  selected: boolean,
+  onValueClicked: (check: boolean) => void,
+  RadioProps?: RadioProps,
+};
 
 function RadioFilter(
   {
@@ -10,7 +19,7 @@ function RadioFilter(
     className,
     onValueClicked,
     RadioProps,
-  }: Readonly<RadioFilterProps>,
+  }: Readonly<RadioFilterComponentProps>,
 ) {
   return (
     <FormControlLabel

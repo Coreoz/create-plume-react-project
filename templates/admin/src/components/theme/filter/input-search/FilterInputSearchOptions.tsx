@@ -3,7 +3,9 @@ import { PropsWithChildren } from 'react';
 
 import scss from './filter-input-search.module.scss';
 
-function FilterInputSearchOptions({ children }: PropsWithChildren<{}>) {
+export type FilterInputSearchOptionsProps = PropsWithChildren<{}>;
+
+function FilterInputSearchOptions({ children }: Readonly<FilterInputSearchOptionsProps>) {
   return (
     <Paper className={scss.filterInputSearchOptions}>
       {children}

@@ -1,5 +1,14 @@
-import { CheckboxFilterProps } from '@lib/plume-search/filters/FilterTypes';
-import { Checkbox, FormControlLabel } from '@mui/material';
+import { Checkbox, CheckboxProps, FormControlLabel } from '@mui/material';
+
+export type CheckboxFilterComponentProps = {
+  label: string,
+  value: string,
+  disabled?: boolean,
+  className?: string,
+  selected: boolean,
+  onValueClicked: (check: boolean) => void,
+  CheckboxProps?: CheckboxProps,
+};
 
 function CheckboxFilter(
   {
@@ -10,7 +19,7 @@ function CheckboxFilter(
     onValueClicked,
     className,
     CheckboxProps,
-  }: Readonly<CheckboxFilterProps>,
+  }: Readonly<CheckboxFilterComponentProps>,
 ) {
   return (
     <FormControlLabel

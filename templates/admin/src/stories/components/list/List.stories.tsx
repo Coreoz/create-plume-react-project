@@ -1,6 +1,6 @@
 import List from '@theme/list/List';
-import ListItem from '@theme/list/ListItem';
-import ListItemLoader from '@theme/list/ListItemLoader.tsx';
+import ListItem from '@theme/list/item/ListItem';
+import ListItemLoader from '@theme/list/item/ListItemLoader.tsx';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta: Meta<typeof List> = {

@@ -72,13 +72,14 @@ export default defineConfig({
     },
     preprocessorOptions: {
       scss: {
-        additionalData: '@use \'@scssVariables\' as *;',
+        additionalData: '@use \'@scssVariables\' as *; @use \'@scssMixins\' as *;',
       },
     },
   },
   resolve: {
     alias: {
       '@scssVariables': path.resolve(rootDir, 'assets/scss/variables'),
+      '@scssMixins': path.resolve(rootDir, 'assets/scss/mixins'),
       '@api': path.resolve(rootDir, 'src/api'),
       '@components': path.resolve(rootDir, 'src/components'),
       '@theme': path.resolve(rootDir, 'src/components/theme'),
