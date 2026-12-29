@@ -1,4 +1,4 @@
-import Home from '@components/features/Home';
+import Home from '@components/pages/home/Home.tsx';
 import Navigate from '@lib/plume-admin-router/Navigate.tsx';
 import {
   useRequireAccess,

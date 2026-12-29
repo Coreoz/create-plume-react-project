@@ -1,4 +1,4 @@
-import usePlumeTheme, { PlumeAdminThemeComponents } from '../hooks/ThemeHook';
+import usePlumeTheme, { PlumeAdminThemeComponents } from '@components/hooks/ThemeHook.ts';
 import useMessages, { Messages } from '@i18n/hooks/messagesHook';
 
 export default function Home() {
