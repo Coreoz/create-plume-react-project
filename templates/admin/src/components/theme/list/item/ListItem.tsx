@@ -3,7 +3,7 @@ import { ListItemAction, ListItemProps } from '@lib/plume-admin-theme/list/ListP
 import { ActionsContainer } from '@theme/action/container/ActionContainer';
 import { Icon, IconButton } from '@mui/material';
 
-import scss from './list.module.scss';
+import scss from './list-item.module.scss';
 
 function ListItem(
   {
@@ -16,7 +16,7 @@ function ListItem(
   return (
     <div
       aria-hidden="true"
-      className={classNames(scss.listItem, { [scss.listItemClickable]: !!onClick }, className)}
+      className={classNames(scss.listItem, className, { [scss.listItemClickable]: !!onClick })}
       onClick={() => onClick?.()}
       role={onClick ? 'button' : 'presentation'}
     >
@@ -24,7 +24,7 @@ function ListItem(
       {
         (actions?.length > 0)
         && (
-          <ActionsContainer className={scss.actions} position="end">
+          <ActionsContainer className={scss.listItemActions} position="end">
             {
               actions.map((action: ListItemAction) => (
                 <IconButton

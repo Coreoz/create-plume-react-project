@@ -1,27 +1,32 @@
-import useMessages from '@i18n/hooks/messagesHook';
 import classNames from '@lib/class-names/ClassNames';
 import { ListHeadProps } from '@lib/plume-admin-theme/list/ListProps';
 
 import scss from './list-head.module.scss';
 
-function ListHead(
+export type ListHeadComponentProps = ListHeadProps & {
+  loadingLabel?: string,
+};
+
+export default function ListHead(
   {
     title,
     isLoading,
+    loadingLabel,
     className,
     children,
-  }: Readonly<ListHeadProps>,
+  }: Readonly<ListHeadComponentProps>,
 ) {
-  const { messages } = useMessages();
+  const displayedTitle: string = isLoading ? (loadingLabel ?? title) : title;
+
   return (
     <header className={classNames(scss.listHead, className)}>
-      <div className={scss.title}>
-        <h2>{isLoading ? messages.label.loading : title}</h2>
+      <div className={scss.listHeadTitle}>
+        <h2 className={scss.listHeadTitleHeading}>{displayedTitle}</h2>
       </div>
       {
         children
         && (
-          <div className={scss.actions}>
+          <div className={scss.listHeadActions}>
             {children}
           </div>
         )
@@ -29,5 +34,3 @@ function ListHead(
     </header>
   );
 }
-
-export default ListHead;

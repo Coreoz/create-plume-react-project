@@ -4,17 +4,17 @@
   justify-content: space-around;
   height: 100%;
 
-  .title {
+  &__title {
     display: flex;
     align-items: center;
     flex: 1;
-
-    h2 {
-      font-size: $font-size-medium;
-    }
   }
 
-  .actions {
+  &__title-heading {
+    font-size: $font-size-medium;
+  }
+
+  &__actions {
     display: flex;
     justify-content: flex-end;
     width: 50%;

@@ -1,9 +1,9 @@
 import classNames from '@lib/class-names/ClassNames';
 import { Skeleton } from '@mui/material';
 
-import scss from './list.module.scss';
+import scss from './list-item.module.scss';
 
-function ListLoader() {
+function ListItemLoader() {
   return (
     <>
       <Skeleton className={classNames(scss.listItem, scss.listItemLoader)} variant="rounded" animation="wave" />
@@ -16,4 +16,4 @@ function ListLoader() {
   );
 }
 
-export default ListLoader;
+export default ListItemLoader;

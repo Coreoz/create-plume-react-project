@@ -3,8 +3,8 @@ import FilterGroup from '@components/theme/filter/FilterGroup';
 import FilterMenu from '@components/theme/filter/FilterMenu';
 import FilterInputSearch from '@components/theme/filter/inputsearch/FilterInputSearch';
 import InputPassword from '@components/theme/form/fields/InputPassword';
-import List from '@components/theme/list/List';
-import ListHead from '@components/theme/list/ListHead';
+import DefaultListHead from '@components/features/list/DefaultListHead.tsx';
+import DefaultList from '@components/features/list/DefaultList.tsx';
 import ListItem from '@components/theme/list/ListItem';
 import ConfirmationPopIn from '@components/theme/popin/confirmation/ConfirmationPopIn';
 import {
@@ -80,9 +80,9 @@ export default class AdminTheme implements PlumeAdminTheme {
 
   // lists
 
-  listHead: (props: ListHeadProps) => ReactNode = ListHead;
+  listHead: (props: ListHeadProps) => ReactNode = DefaultListHead;
 
-  list: (props: ListProps) => ReactNode = List;
+  list: (props: ListProps) => ReactNode = DefaultList;
 
   listItem: (props: ListItemProps) => ReactNode = ListItem;
 

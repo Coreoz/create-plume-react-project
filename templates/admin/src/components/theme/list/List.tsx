@@ -1,21 +1,13 @@
-import useMessages, { Messages } from '@i18n/hooks/messagesHook';
 import classNames from '@lib/class-names/ClassNames';
 import { ListProps } from '@lib/plume-admin-theme/list/ListProps';
-import ListLoader from './ListLoader';
+import ListEmptyState from './ListEmptyState.tsx';
+import ListItemLoader from './item/ListItemLoader.tsx';
 
 import scss from './list.module.scss';
 
-type ListEmptyStateProps = {
-  label: string,
+export type ListComponentProps = ListProps & {
+  emptyStateLabel: string,
 };
-
-function EmptyState({ label }: Readonly<ListEmptyStateProps>) {
-  return (
-    <div className={scss.listEmpty}>
-      <span>{label}</span>
-    </div>
-  );
-}
 
 /**
  * This component handles the display of a loading list
@@ -23,27 +15,27 @@ function EmptyState({ label }: Readonly<ListEmptyStateProps>) {
  * - An empty state is displayed when no elements were found
  * - Otherwise, the elements are displayed through the {@param children}
  */
-function List({
-  isEmpty,
-  isLoading = false,
-  showLoader = true,
-  emptyStateLabel,
-  className,
-  children,
-}: Readonly<ListProps>) {
-  const { messages }: Messages = useMessages();
-
+export default function List(
+  {
+    isEmpty,
+    isLoading = false,
+    showLoader = true,
+    emptyStateLabel,
+    className,
+    children,
+  }: Readonly<ListComponentProps>,
+) {
   if (isLoading && showLoader) {
     return (
       <div className={classNames(scss.list, className)}>
-        <ListLoader />
+        <ListItemLoader />
       </div>
     );
   }
   if (!isLoading && isEmpty) {
     return (
       <div className={classNames(scss.list, className)}>
-        <EmptyState label={emptyStateLabel ?? messages.label.empty} />
+        <ListEmptyState label={emptyStateLabel} />
       </div>
     );
   }
@@ -53,5 +45,3 @@ function List({
     </div>
   );
 }
-
-export default List;

@@ -1,6 +1,6 @@
 import { ActionsContainer } from '@theme/action/container/ActionContainer';
-import List from '@components/theme/list/List';
-import ListHead from '@components/theme/list/ListHead';
+import DefaultListHead from '@components/features/list/DefaultListHead.tsx';
+import DefaultList from '@components/features/list/DefaultList.tsx';
 import { ListHeadProps, ListProps } from '@lib/plume-admin-theme/list/ListProps';
 import PanelContent from '@theme/panel/PanelContent';
 import { PropsWithChildren } from 'react';
@@ -40,9 +40,9 @@ export function SearchResultsHead({
   isLoading,
 }: Omit<ListHeadProps, 'className'>) {
   return (
-    <ListHead title={title} isLoading={isLoading} className={scss.searchResultsHead}>
+    <DefaultListHead title={title} isLoading={isLoading} className={scss.searchResultsHead}>
       {children}
-    </ListHead>
+    </DefaultListHead>
   );
 }
 
@@ -54,7 +54,7 @@ export function SearchResultsList({
   emptyStateLabel,
 }: Omit<ListProps, 'className'>) {
   return (
-    <List
+    <DefaultList
       isEmpty={isEmpty}
       isLoading={isLoading}
       className={scss.searchResultsResults}
@@ -62,7 +62,7 @@ export function SearchResultsList({
       emptyStateLabel={emptyStateLabel}
     >
       {children}
-    </List>
+    </DefaultList>
   );
 }
 
