@@ -1,5 +1,6 @@
 import appLogo from '/assets/icons/plume_logo.png';
 import { SessionCredentials } from '@api/session/SessionApi';
+import LoginForm from '@components/features/login/LoginForm.tsx';
 import useMessages from '@i18n/hooks/messagesHook';
 import {
   useReturnAfterAccess,
@@ -16,7 +17,6 @@ import {
   ROUTE_HOME,
 } from '../../router/RouterDefinition';
 import scss from './login.module.scss';
-import LoginForm from './LoginForm';
 
 export default function Login() {
   const sessionService: SessionService = getGlobalInstance(SessionService);
