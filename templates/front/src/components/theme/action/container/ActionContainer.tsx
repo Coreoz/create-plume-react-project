@@ -1,0 +1,45 @@
+import classNames from '@lib/class-names/ClassNames';
+import { PropsWithChildren } from 'react';
+import scss from './actions-container.module.scss';
+
+type ActionsPosition = 'start' | 'center' | 'end';
+type ActionsOrientation = 'column' | 'row';
+type ActionsSizing = 'default' | 'fit-content';
+type ActionsAlignment = 'align-stretch';
+
+export type ActionContainerProps = PropsWithChildren<{
+  className?: string,
+  position?: ActionsPosition,
+  orientation?: ActionsOrientation,
+  sizing?: ActionsSizing,
+  alignment?: ActionsAlignment,
+}>;
+
+export function ActionsContainer(
+  {
+    children,
+    className,
+    position = 'center',
+    orientation = 'row',
+    sizing = 'default',
+    alignment,
+  }: Readonly<ActionContainerProps>,
+) {
+  return (
+    <div className={classNames(scss.actionsContainer, className)}>
+      <div
+        className={
+          classNames(
+            scss.actionsContainerContent,
+            scss[`actions-container__content--${position}`],
+            scss[`actions-container__content--${orientation}`],
+            scss[`actions-container__content--${sizing}`],
+            alignment ? scss[`actions-container__content--${alignment}`] : undefined,
+          )
+        }
+      >
+        {children}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,7 @@
+.search-head {
+  grid-area: search-head;
+  display: grid;
+  grid-template-areas: 'search-input search-actions';
+  grid-template-columns: 3fr 1fr;
+  align-content: center;
+}

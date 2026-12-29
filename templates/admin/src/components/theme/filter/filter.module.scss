@@ -1,0 +1,18 @@
+.filter {
+  display: flex;
+  flex-direction: column;
+
+  + .filter {
+    margin-top: $spacer-5;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: $spacer-2;
+    font-weight: $font-weight-bold;
+    font-size: $font-size-normal;
+    margin-bottom: $spacer-2;
+    color: $gray-dark;
+  }
+}

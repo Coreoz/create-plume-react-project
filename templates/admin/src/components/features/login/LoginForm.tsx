@@ -3,8 +3,8 @@ import InputPassword from '@components/theme/form/fields/InputPassword';
 import { FormHTMLAttributes } from 'react';
 import { FormContainer } from 'react-hook-form-mui';
 import useMessages from '@i18n/hooks/messagesHook';
-import ActionStyle from '@lib/plume-admin-theme/action/ActionStyle';
-import { ActionButton, ActionsContainer } from '../../theme/action/Actions';
+import Button from '@theme/action/button/Button';
+import { ActionsContainer } from '@theme/action/container/ActionContainer';
 import InputText from '../../theme/form/fields/InputText';
 
 export type LoginFormProps = {
@@ -44,13 +44,14 @@ export default function LoginForm({ isLoading, tryAuthenticate }: LoginFormProps
         }
       />
       <ActionsContainer>
-        <ActionButton
+        <Button
           isLoading={isLoading}
-          style={ActionStyle.PRIMARY}
+          color="primary"
+          style="filled"
           dataTestId="login-form-submit"
         >
           {messages.action.authenticate}
-        </ActionButton>
+        </Button>
       </ActionsContainer>
     </FormContainer>
   );

@@ -1,0 +1,62 @@
+.actions-container {
+  display: flex;
+  max-width: 100%;
+
+  &__content {
+    display: flex;
+    flex: 1;
+    gap: $spacer-2;
+    align-items: center;
+    justify-content: center;
+
+    &--default {
+      > * {
+        flex-grow: 1;
+      }
+
+      > :first-child {
+        flex-grow: 0;
+      }
+
+      > :not(:first-child) {
+        $last-child-max-width: 300px;
+        $last-child-min-width: 286px;
+
+        min-width: $last-child-min-width;
+        max-width: $last-child-max-width;
+      }
+    }
+
+    &--fit-content {
+      * {
+        flex-basis: auto;
+        flex-grow: 0;
+        flex-shrink: 0;
+      }
+    }
+
+    &--start {
+      justify-content: flex-start;
+    }
+
+    &--center {
+      justify-content: center;
+    }
+
+    &--end {
+      justify-content: flex-end;
+    }
+
+    &--column {
+      flex-direction: column;
+    }
+
+    &--row {
+      flex-direction: row;
+    }
+
+    &--align-stretch {
+      align-items: stretch;
+    }
+  }
+}

@@ -1,7 +1,4 @@
-import PlumeMessageResolver from '@lib/plume-messages/MessageResolver';
-import PlumeMessageResolverService from '@lib/plume-messages/MessageResolverService';
-import useMessagesResolver from '@lib/plume-messages/messagesResolveHook';
-import { SortOption, SortSelectProps } from '@lib/plume-search/sorts/SortTypes';
+import { SortOption } from '@lib/plume-search/sorts/SortTypes';
 import {
   Icon,
   ListItemText,
@@ -9,12 +6,18 @@ import {
   Select,
   SelectChangeEvent,
 } from '@mui/material';
-import { getGlobalInstance } from 'plume-ts-di';
 import { useMemo } from 'react';
 
 import scss from './sort-select.module.scss';
 
-const makeKey = <S extends string>(sortOption: SortOption<S>): string => (
+export type SortSelectComponentProps<S extends string> = {
+  sortOptions: SortOption<S>[],
+  sort: SortOption<S>,
+  onSort: (sortElement: SortOption<S>) => void,
+  getSortLabel: (sortOption: SortOption<S>) => string,
+};
+
+export const makeKey = <S extends string>(sortOption: SortOption<S>): string => (
   `${sortOption.id.toLowerCase()}_${sortOption.desc ? 'desc' : 'asc'}`
 );
 
@@ -36,21 +39,19 @@ const IconComponent = ({ className }: { className: string }) => <Icon className=
  * Creates a Select input that displays all the sort possibilities available :
  * It creates a single key by sort possibility, combining the key and if it is desc or not with {@link makeKey} function
  *
- * @param messageKey message key of the menu that is under "sorts" entry in {@link Translations}
  * @param sortOptions the sort possibilities {@link SortOption}
  * @param onSort callback when selecting a sort
  * @param sort the current sort selected
+ * @param getSortLabel function returning the label of a sort option
  */
 function SortSelect<S extends string>(
   {
-    messageKey,
     sortOptions,
     onSort,
     sort,
-  }: Readonly<SortSelectProps<S>>,
+    getSortLabel,
+  }: Readonly<SortSelectComponentProps<S>>,
 ) {
-  const messages: PlumeMessageResolver = useMessagesResolver(getGlobalInstance(PlumeMessageResolverService));
-
   const handleSortingBar = (event: SelectChangeEvent<string>) => {
     const sortOption: SortOption<S> = unmakeKey(event.target.value.toString());
     const sortChoice: SortOption<S> | undefined = sortOptions.find((element: SortOption<S>) => (
@@ -71,16 +72,21 @@ function SortSelect<S extends string>(
   );
 
   return (
-    <div className={scss.sortSelectContainer}>
+    <div className={scss.sortSelect}>
       <Icon>sort</Icon>
       <Select
-        className={scss.sortSelect}
+        className={scss.sortSelectSelect}
         value={makeKey(sort)}
         variant="outlined"
         onChange={(event: SelectChangeEvent<string>) => handleSortingBar(event)}
         IconComponent={IconComponent}
         SelectDisplayProps={{
-          className: scss.select,
+          className: scss.sortSelectDisplay,
+        }}
+        slotProps={{
+          notchedOutline: {
+            className: scss.sortSelectOutline,
+          },
         }}
       >
         {
@@ -89,10 +95,17 @@ function SortSelect<S extends string>(
               <MenuItem
                 key={makeKey(sortElement)}
                 value={makeKey(sortElement)}
-                className={scss.item}
+                className={scss.sortSelectItem}
               >
-                <ListItemText className={scss.itemValue}>
-                  {messages.t(`sorts.${messageKey}.${makeKey(sortElement)}`)}
+                <ListItemText
+                  className={scss.sortSelectItemValue}
+                  slotProps={{
+                    primary: {
+                      className: scss.sortSelectItemValueText,
+                    },
+                  }}
+                >
+                  {getSortLabel(sortElement)}
                 </ListItemText>
               </MenuItem>
             ))
@@ -102,4 +115,4 @@ function SortSelect<S extends string>(
   );
 }
 
-export default (SortSelect);
+export default SortSelect;

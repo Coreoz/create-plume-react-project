@@ -30,6 +30,7 @@
       "@i18n/*": ["./src/i18n/*"],
       "@lib/*": ["./src/lib/*"],
       "@services/*": ["./src/services/*"],
+      "@theme/*": ["./src/components/theme/*"],
     }
   },
   "include": [

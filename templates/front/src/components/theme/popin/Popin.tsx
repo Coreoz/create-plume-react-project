@@ -1,26 +1,31 @@
-import { ReactNode } from 'react';
-import scss from './popin.module.scss';
+import BasePopin from '@theme/popin/base/BasePopin';
+import PopinHeader from '@theme/popin/header/PopinHeader';
+import { PopinProps } from '@theme/popin/Popin.types';
 
-export type PopinProps = {
-  zIndex?: number,
-  height?: string,
-  width?: string,
-  children?: ReactNode,
-};
-
-export function Popin(
+export default function Popin(
   {
+    isOpen,
+    onClose,
+    title,
+    subtitle,
+    closeLabel,
     children,
-    zIndex,
-    height,
-    width,
-  }: PopinProps,
+    className,
+  }: Readonly<PopinProps>,
 ) {
   return (
-    <div className={scss.popin} style={{ zIndex: zIndex ?? 100 }}>
-      <div className={scss.popinContainer} style={{ height, width }}>
-        {children}
-      </div>
-    </div>
+    <BasePopin
+      isOpen={isOpen}
+      onClose={onClose}
+      className={className}
+    >
+      <PopinHeader
+        title={title}
+        subtitle={subtitle}
+        onClose={onClose}
+        closeLabel={closeLabel}
+      />
+      {children}
+    </BasePopin>
   );
 }

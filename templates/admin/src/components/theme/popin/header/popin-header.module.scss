@@ -1,0 +1,20 @@
+.popin-header {
+  display: flex;
+  flex-direction: column;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    color: $secondary-color;
+    font-size: $font-size-extra-large;
+    text-align: left;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: $gray-text;
+    font-size: $font-size-normal;
+    text-align: left;
+  }
+}

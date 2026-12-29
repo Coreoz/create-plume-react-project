@@ -1,24 +1,24 @@
-import PlumeMessageResolver from '@lib/plume-messages/MessageResolver';
-import PlumeMessageResolverService from '@lib/plume-messages/MessageResolverService';
-import useMessagesResolver from '@lib/plume-messages/messagesResolveHook';
-import { FilterContainerProps } from '@lib/plume-search/filters/FilterTypes';
 import { Icon, Tooltip } from '@mui/material';
-import { getGlobalInstance } from 'plume-ts-di';
+import { PropsWithChildren } from 'react';
 
-import scss from './filter-menu.module.scss';
+import scss from './filter.module.scss';
+
+export type FilterComponentProps = PropsWithChildren<{
+  title: string,
+  info?: string,
+}>;
 
 export default function Filter(
   {
-    messageKey,
+    title,
     info,
     children,
-  }: Readonly<FilterContainerProps>,
+  }: Readonly<FilterComponentProps>,
 ) {
-  const messages: PlumeMessageResolver = useMessagesResolver(getGlobalInstance(PlumeMessageResolverService));
   return (
     <div className={scss.filter}>
       <span className={scss.filterTitle}>
-        {messages.t(`filters.${messageKey}.title`)}
+        {title}
         {
           info && (
             <Tooltip title={info} placement="top">

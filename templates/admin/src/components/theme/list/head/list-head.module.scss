@@ -1,0 +1,22 @@
+.list-head {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  height: 100%;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+
+  &__title-heading {
+    font-size: $font-size-medium;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 50%;
+  }
+}

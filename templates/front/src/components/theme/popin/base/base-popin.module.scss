@@ -1,0 +1,23 @@
+.base-popin {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(#000000, 0.4);
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-4;
+    max-height: 100%;
+    padding: $box-padding 0;
+    overflow: auto;
+    background-color: $white;
+    border-radius: $border-radius-3;
+    box-shadow: 0 3px 5px 1px rgba(#000000, 0.25);
+  }
+}

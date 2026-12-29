@@ -1,0 +1,43 @@
+.filter-menu {
+  $filter-header-height: $button-height;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: $spacer-2;
+    height: $filter-header-height;
+  }
+
+  &__title {
+    font-size: $font-size-medium;
+    text-transform: uppercase;
+    color: $primary-color;
+  }
+
+  &__reset-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  &__reset-button-icon {
+    color: $secondary-color;
+  }
+
+  &__filters {
+    margin-top: $spacer-3;
+    overflow-y: auto;
+    height: calc(100% - #{$filter-header-height});
+    width: 100%;
+
+    @include smooth-scrollbar();
+  }
+}

@@ -1,0 +1,9 @@
+.filter-group {
+  &__input {
+    padding-left: $spacer-3;
+  }
+
+  &__icon {
+    color: $secondary-color;
+  }
+}

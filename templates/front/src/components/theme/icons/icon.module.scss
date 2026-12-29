@@ -1,0 +1,116 @@
+.icon {
+  --icon-color: #{$primary-color};
+  --icon-font-size: 1.25em;
+  --icon-fill: 0;
+  --icon-weight: 200;
+
+  display: inline-block;
+  font-family: 'Material Symbols Outlined'; /* stylelint-disable-line font-family-no-missing-generic-family-keyword */
+  font-style: normal;
+  font-weight: normal;
+  font-size: var(--icon-font-size);
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  color: var(--icon-color);
+  font-variation-settings: 'FILL' var(--icon-fill), 'wght' var(--icon-weight);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  // Colors
+  &--primary {
+    --icon-color: #{$primary-color};
+  }
+
+  &--secondary {
+    --icon-color: #{$secondary-color};
+  }
+
+  &--tertiary {
+    --icon-color: #{$tertiary-color};
+  }
+
+  &--danger {
+    --icon-color: #{$danger-color};
+  }
+
+  &--success {
+    --icon-color: #{$success-color};
+  }
+
+  &--muted {
+    --icon-color: #{$muted-color};
+  }
+
+  &--dark {
+    --icon-color: #{$dark-color};
+  }
+
+  &--white {
+    --icon-color: #{$white};
+  }
+
+  &--inherit {
+    --icon-color: inherit;
+  }
+
+  // Sizes
+  &--xxsmall {
+    --icon-font-size: 0.75em;
+  }
+
+  &--xsmall {
+    --icon-font-size: 1em;
+  }
+
+  &--small {
+    --icon-font-size: 1.125em;
+  }
+
+  &--medium {
+    --icon-font-size: 1.25em;
+  }
+
+  &--large {
+    --icon-font-size: 1.5em;
+  }
+
+  &--xlarge {
+    --icon-font-size: 2em;
+  }
+
+  &--xxlarge {
+    --icon-font-size: 2.5em;
+  }
+
+  &--huge {
+    --icon-font-size: 3em;
+  }
+
+  // Styles
+  &--outlined {
+    --icon-fill: 0;
+  }
+
+  &--filled {
+    --icon-fill: 1;
+  }
+
+  // Weights
+  &--normal {
+    --icon-weight: 200;
+  }
+
+  &--semi-bold {
+    --icon-weight: 400;
+  }
+
+  &--bold {
+    --icon-weight: 600;
+  }
+}

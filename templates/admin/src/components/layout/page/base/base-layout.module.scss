@@ -1,0 +1,33 @@
+.base-layout {
+  height: 100%;
+  display: grid;
+  grid-template-areas: 'nav content';
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto;
+
+  &__navigation {
+    grid-area: nav;
+  }
+
+  &__content {
+    grid-area: content;
+    display: grid;
+    grid-template-areas: /* stylelint-disable-line declaration-colon-space-after */
+      'header'
+      'main';
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  &__header {
+    grid-area: header;
+  }
+
+  &__main {
+    grid-area: main;
+    height: 100%;
+    overflow: hidden;
+  }
+}

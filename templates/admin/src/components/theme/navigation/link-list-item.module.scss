@@ -1,0 +1,70 @@
+.link-list-item {
+  display: flex;
+  align-items: center;
+  padding: $spacer-4;
+  color: $primary-color;
+
+  &__icon {
+    min-width: 30px;
+    position: relative;
+    transition: left .3s ease-in;
+    left: 0;
+  }
+
+  &__icon-glyph {
+    font-size: $font-size-large;
+    color: $primary-color;
+    height: 100%;
+    width: 100%;
+  }
+
+  &__text {
+    margin: 0;
+    opacity: 1;
+  }
+
+  &__text-primary {
+    overflow: hidden;
+    word-break: keep-all;
+    white-space: pre;
+  }
+
+  &__icon,
+  &__text {
+    height: 24px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+  }
+
+  &--active,
+  &:hover {
+    background: rgba($secondary-color, 10%);
+    position: relative;
+    color: $secondary-color;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: $secondary-color;
+    }
+
+    .link-list-item__icon-glyph {
+      color: $secondary-color;
+    }
+  }
+
+  &--closed {
+    .link-list-item__icon {
+      left: 10px;
+    }
+  }
+
+  &--nested {
+    padding-left: $spacer-7;
+  }
+}

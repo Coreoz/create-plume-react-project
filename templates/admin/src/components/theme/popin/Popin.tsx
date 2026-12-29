@@ -1,7 +1,6 @@
-import classNames from '@lib/class-names/ClassNames';
 import { PopinProps } from '@lib/plume-admin-theme/popin/PopinProps';
-import { Dialog } from '@mui/material';
-import scss from './popin.module.scss';
+import BasePopin from '@theme/popin/base/BasePopin';
+import PopinHeader from '@theme/popin/header/PopinHeader';
 
 export default function Popin(
   {
@@ -13,15 +12,13 @@ export default function Popin(
   }: Readonly<PopinProps>,
 ) {
   return (
-    <Dialog
-      className={classNames(scss.popinContainer, className)}
-      open={isOpen}
+    <BasePopin
+      isOpen={isOpen}
       onClose={onClose}
+      className={className}
     >
-      <div className={scss.popin}>
-        <div className={scss.popin_title}>{title}</div>
-        {children}
-      </div>
-    </Dialog>
+      <PopinHeader title={title} />
+      {children}
+    </BasePopin>
   );
 }

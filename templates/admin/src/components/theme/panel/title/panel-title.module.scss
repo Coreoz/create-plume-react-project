@@ -1,0 +1,22 @@
+.panel-title {
+  $side-padding: $spacer-8;
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  gap: $spacer-4;
+  color: $secondary-color;
+  font-family: $base-font-family;
+  padding-left: $side-padding;
+
+  &__heading {
+    font-weight: 300;
+    font-size: $font-size-extra-large;
+  }
+
+  &__back-button {
+    height: 25px;
+    width: 25px;
+    font-size: $font-size-little;
+    color: $secondary-color;
+  }
+}

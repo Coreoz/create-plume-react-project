@@ -20,7 +20,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div id={scss.homeLayout}>
+    <div className={scss.homeLayout}>
       <h1>{messages.home.title}</h1>
       <div>
         <h2>API call test</h2>
