@@ -1,5 +1,3 @@
-import useFormErrorParser
-  from '@components/theme/form/hooks/FormErrorParserHook';
 import { FormFieldProps } from '@lib/plume-admin-theme/form/FormFieldProps';
 import { FormControl, FormHelperText } from '@mui/material';
 import {
@@ -12,6 +10,10 @@ import {
 
 import scss from './form-input.module.scss';
 
+export type FormFieldComponentProps = FormFieldProps & {
+  parseError: (fieldError: FieldError) => string,
+};
+
 /**
  * FormField should be used in forms created with react-hook-form
  * It replaces the react-hook-form-mui wrapper if the input has not been implemented in the library
@@ -20,11 +22,9 @@ import scss from './form-input.module.scss';
 export default function FormField({
   name,
   children,
-  errorMessageMapping,
   error,
-}: Readonly<FormFieldProps>) {
-  const { parseError } = useFormErrorParser({ errorMapping: errorMessageMapping });
-
+  parseError,
+}: Readonly<FormFieldComponentProps>) {
   const { errors }: UseFormStateReturn<FieldValues> = useFormState({ name });
   const fieldError: FieldError | undefined = error || get(errors, name);
 

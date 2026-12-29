@@ -1,11 +1,11 @@
 import { SessionCredentials } from '@api/session/SessionApi';
-import InputPassword from '@components/theme/form/fields/InputPassword';
-import { FormHTMLAttributes } from 'react';
-import { FormContainer } from 'react-hook-form-mui';
+import DefaultInputPassword from '@components/features/form/DefaultInputPassword';
+import DefaultInputText from '@components/features/form/DefaultInputText';
 import useMessages from '@i18n/hooks/messagesHook';
 import Button from '@theme/action/button/Button';
 import { ActionsContainer } from '@theme/action/container/ActionContainer';
-import InputText from '../../theme/form/fields/InputText';
+import FormContainer from '@theme/form/FormContainer';
+import { FormHTMLAttributes } from 'react';
 
 export type LoginFormProps = {
   isLoading: boolean,
@@ -21,7 +21,7 @@ export default function LoginForm({ isLoading, tryAuthenticate }: LoginFormProps
       FormProps={{ 'data-testid': 'login-form' } as FormHTMLAttributes<HTMLFormElement>}
       onSuccess={tryAuthenticate}
     >
-      <InputText
+      <DefaultInputText
         label={messages.users.userName}
         type="text"
         name="userName"
@@ -32,7 +32,7 @@ export default function LoginForm({ isLoading, tryAuthenticate }: LoginFormProps
           }
         }
       />
-      <InputPassword
+      <DefaultInputPassword
         label={messages.users.password}
         name="password"
         autoComplete="off"

@@ -1,3 +1,4 @@
+import classNames from '@lib/class-names/ClassNames';
 import { FormContainerProps } from '@lib/plume-admin-theme/form/FormProps';
 import { PropsWithChildren } from 'react';
 import {
@@ -5,7 +6,7 @@ import {
   FormContainer as MuiFormContainer,
 } from 'react-hook-form-mui';
 
-import './forms.module.scss';
+import scss from './form-container.module.scss';
 
 function FormContainer<TFieldValues extends FieldValues = FieldValues>(
   {
@@ -22,7 +23,10 @@ function FormContainer<TFieldValues extends FieldValues = FieldValues>(
       formContext={formContext}
       onSuccess={onSuccess}
       onError={onError}
-      FormProps={FormProps}
+      FormProps={{
+        ...FormProps,
+        className: classNames(scss.formContainer, FormProps?.className),
+      }}
       handleSubmit={handleSubmit}
     >
       {children}

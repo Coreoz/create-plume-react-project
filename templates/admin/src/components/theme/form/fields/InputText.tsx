@@ -1,8 +1,12 @@
-import useFormErrorParser from '@components/theme/form/hooks/FormErrorParserHook';
-import { InputTextProps } from '@lib/plume-admin-theme/form/FormInputProps';
-import { TextFieldElement } from 'react-hook-form-mui';
 import classNames from '@lib/class-names/ClassNames';
+import { InputTextProps } from '@lib/plume-admin-theme/form/FormInputProps';
+import { FieldError } from 'react-hook-form';
+import { TextFieldElement } from 'react-hook-form-mui';
 import scss from './form-input.module.scss';
+
+export type InputTextComponentProps = Omit<InputTextProps, 'errorMessageMapping'> & {
+  parseError: (fieldError: FieldError) => string,
+};
 
 export default function InputText(
   {
@@ -14,12 +18,10 @@ export default function InputText(
     autoComplete,
     multiline,
     rows,
-    errorMessageMapping,
+    parseError,
     InputProps,
-  }: Readonly<InputTextProps>,
+  }: Readonly<InputTextComponentProps>,
 ) {
-  const { parseError } = useFormErrorParser({ errorMapping: errorMessageMapping });
-
   return (
     <TextFieldElement
       className={classNames(scss.formControl)}

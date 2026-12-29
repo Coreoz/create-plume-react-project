@@ -1,11 +1,14 @@
-import useFormErrorParser
-  from '@components/theme/form/hooks/FormErrorParserHook';
-import { SelectElement } from 'react-hook-form-mui';
 import {
   InputSelectProps,
 } from '@lib/plume-admin-theme/form/FormInputProps';
+import { FieldError } from 'react-hook-form';
+import { SelectElement } from 'react-hook-form-mui';
 
 import scss from './form-input.module.scss';
+
+export type InputSelectComponentProps = Omit<InputSelectProps, 'errorMessageMapping'> & {
+  parseError: (fieldError: FieldError) => string,
+};
 
 export default function InputSelect(
   {
@@ -14,10 +17,9 @@ export default function InputSelect(
     options,
     disabled,
     required,
-    errorMessageMapping,
-  }: Readonly<InputSelectProps>,
+    parseError,
+  }: Readonly<InputSelectComponentProps>,
 ) {
-  const { parseError } = useFormErrorParser({ errorMapping: errorMessageMapping });
   return (
     <SelectElement
       className={scss.formControl}

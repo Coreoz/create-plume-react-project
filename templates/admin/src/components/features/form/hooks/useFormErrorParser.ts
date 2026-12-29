@@ -8,11 +8,11 @@ import useMessagesResolver from '@lib/plume-messages/messagesResolveHook';
 import { getGlobalInstance } from 'plume-ts-di';
 import { FieldError } from 'react-hook-form';
 
-type FormErrorParserOptions = {
+export type FormErrorParserOptions = {
   errorMapping?: (error: FieldError) => string | undefined,
 };
 
-type FormErrorParserHookType = {
+export type FormErrorParserHookType = {
   parseError: (fieldError: FieldError) => string,
 };
 

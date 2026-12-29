@@ -1,7 +1,12 @@
 import { InputPasswordProps } from '@lib/plume-admin-theme/form/FormInputProps';
 import useToggle from '@lib/react-hook-toggle/ReactHookToggle';
 import { Icon, IconButton, InputAdornment } from '@mui/material';
+import { FieldError } from 'react-hook-form';
 import InputText from './InputText';
+
+export type InputPasswordComponentProps = Omit<InputPasswordProps, 'errorMessageMapping'> & {
+  parseError: (fieldError: FieldError) => string,
+};
 
 function InputPassword(
   {
@@ -9,9 +14,9 @@ function InputPassword(
     name,
     rules,
     autoComplete,
-    errorMessageMapping,
+    parseError,
     InputProps,
-  }: Readonly<InputPasswordProps>,
+  }: Readonly<InputPasswordComponentProps>,
 ) {
   const [showPassword, toggleShowPassword] = useToggle(false);
   return (
@@ -21,7 +26,7 @@ function InputPassword(
       name={name}
       autoComplete={autoComplete}
       rules={rules}
-      errorMessageMapping={errorMessageMapping}
+      parseError={parseError}
       InputProps={
         {
           ...InputProps,

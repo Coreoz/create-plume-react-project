@@ -2,12 +2,15 @@ import DefaultFilter from '@components/features/filter/DefaultFilter.tsx';
 import DefaultFilterGroup from '@components/features/filter/DefaultFilterGroup.tsx';
 import DefaultFilterInputSearch from '@components/features/filter/DefaultFilterInputSearch.tsx';
 import DefaultFilterMenu from '@components/features/filter/DefaultFilterMenu.tsx';
+import DefaultFormField from '@components/features/form/DefaultFormField';
+import DefaultInputPassword from '@components/features/form/DefaultInputPassword';
+import DefaultInputSelect from '@components/features/form/DefaultInputSelect';
+import DefaultInputText from '@components/features/form/DefaultInputText';
 import DefaultList from '@components/features/list/DefaultList.tsx';
 import DefaultListHead from '@components/features/list/DefaultListHead.tsx';
 import DefaultSortSelect from '@components/features/sort/DefaultSortSelect.tsx';
-import InputPassword from '@components/theme/form/fields/InputPassword';
-import ListItem from '@theme/list/item/ListItem';
 import ConfirmationPopIn from '@components/theme/popin/confirmation/ConfirmationPopIn';
+import ListItem from '@theme/list/item/ListItem';
 import {
   ActionButtonProps,
   ActionContainerProps,
@@ -43,9 +46,6 @@ import {
 } from '@theme/action/LegacyActionAdapter';
 import { ReactNode } from 'react';
 import { FieldValues } from 'react-hook-form';
-import FormField from './form/fields/FormField';
-import InputSelect from './form/fields/InputSelect';
-import InputText from './form/fields/InputText';
 import FormContainer from './form/FormContainer';
 import Panel from './panel/Panel';
 import PanelContent from './panel/PanelContent';
@@ -97,13 +97,13 @@ export default class AdminTheme implements PlumeAdminTheme {
     props: FormContainerProps<TFieldValues>,
   ) => ReactNode = FormContainer;
 
-  formField: (props: FormFieldProps) => ReactNode = FormField;
+  formField: (props: FormFieldProps) => ReactNode = DefaultFormField;
 
-  inputText: (props: InputTextProps) => ReactNode = InputText;
+  inputText: (props: InputTextProps) => ReactNode = DefaultInputText;
 
-  inputSelect: (props: InputSelectProps) => ReactNode = InputSelect;
+  inputSelect: (props: InputSelectProps) => ReactNode = DefaultInputSelect;
 
-  inputPassword: (props: InputPasswordProps) => ReactNode = InputPassword;
+  inputPassword: (props: InputPasswordProps) => ReactNode = DefaultInputPassword;
 
   // filters
 
