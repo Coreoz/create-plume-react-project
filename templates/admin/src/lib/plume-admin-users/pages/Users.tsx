@@ -1,6 +1,6 @@
 import UsersRouterComponent from '@lib/plume-admin-users/router/UsersRouterComponent';
 import useLoader from '@lib/plume-http-react-hook-loader/promiseLoaderHook';
-import useNotification from '@lib/plume-notification/NotificationHook';
+import useNotification from '@lib/plume-notification/useNotification.ts';
 import { getGlobalInstance } from 'plume-ts-di';
 import { useEffect, useState } from 'react';
 import { AdminRole, AdminUsersDetails } from '../api/AdminUserTypes';

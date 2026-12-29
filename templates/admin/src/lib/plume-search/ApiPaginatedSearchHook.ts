@@ -1,4 +1,4 @@
-import useNotification, { PlumeNotification } from '@lib/plume-notification/NotificationHook';
+import useNotification, { PlumeNotification } from '@lib/plume-notification/useNotification.ts';
 import {
   Page,
   PaginationParamsType,

@@ -1,6 +1,5 @@
 import useMessages from '@i18n/hooks/messagesHook';
-import NotificationEngine from '@lib/plume-notification/NotificationEngine';
-import { getGlobalInstance } from 'plume-ts-di';
+import { toast } from 'react-toastify';
 import { HttpError } from 'simple-http-rest-client';
 
 export type PlumeNotification = {
@@ -12,27 +11,26 @@ export type PlumeNotification = {
 };
 
 function useNotification(): PlumeNotification {
-  const notificationEngine: NotificationEngine = getGlobalInstance(NotificationEngine);
   const { httpError } = useMessages();
 
   const notifyHttpError = (error: HttpError): void => {
-    notificationEngine.addDanger(httpError(error));
+    toast.error(httpError(error));
   };
 
   const notifyError = (text: string): void => {
-    notificationEngine.addDanger(text);
+    toast.error(text);
   };
 
   const notifySuccess = (text: string): void => {
-    notificationEngine.addSuccess(text);
+    toast.success(text);
   };
 
   const notify = (text: string): void => {
-    notificationEngine.addInfo(text);
+    toast.info(text);
   };
 
   const notifyWarning = (text: string): void => {
-    notificationEngine.addWarning(text);
+    toast.warning(text);
   };
 
   return {

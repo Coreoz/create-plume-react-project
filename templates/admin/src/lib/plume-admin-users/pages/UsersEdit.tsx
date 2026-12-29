@@ -4,7 +4,7 @@ import ActionStyle from '@lib/plume-admin-theme/action/ActionStyle';
 import { ROUTE_USERS, ROUTE_USERS_UPDATE, usersRoutes } from '@lib/plume-admin-users/router/UsersRouter';
 import { makeErrorMessageMapping } from '@lib/plume-form-error-messages/FormErrorMessages';
 import useLoader, { LoaderState } from '@lib/plume-http-react-hook-loader/promiseLoaderHook';
-import useNotification, { PlumeNotification } from '@lib/plume-notification/NotificationHook';
+import useNotification, { PlumeNotification } from '@lib/plume-notification/useNotification.ts';
 import useConfirmationPopIn, { ConfirmationPopInType } from '@lib/react-hook-confirm/ReactHookConfirm';
 import dayjs from 'dayjs';
 import { getGlobalInstance } from 'plume-ts-di';

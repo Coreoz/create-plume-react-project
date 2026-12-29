@@ -16,7 +16,6 @@ import installI18nModule from '@i18n/i18n-module';
 import installPlumeAdminUsersModule from '@lib/plume-admin-users/plume-admin-users-module';
 import initializeLocalizedDate from '@i18n/messages/LocalizedDate';
 import LocaleService from '@i18n/locale/LocaleService';
-import NotificationRenderer from '@components/theme/NotificationRenderer';
 
 const currentMillis: number = Date.now();
 const logger: Logger = new Logger('index');
@@ -38,8 +37,6 @@ sessionService.synchronizeSessionFromOtherBrowserTags();
 
 // dayjs
 initializeLocalizedDate(injector.getInstance(LocaleService));
-// notifications display management
-injector.getInstance(NotificationRenderer).initialize();
 
 // Initialiser le système de logging avec batching
 // TODO [logger]: uncomment to activate logging
