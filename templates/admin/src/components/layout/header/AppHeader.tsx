@@ -1,16 +1,15 @@
 import useMessages, { Messages } from '@i18n/hooks/messagesHook';
 import LocaleService from '@i18n/locale/LocaleService';
-import classNames from '@lib/class-names/ClassNames';
 import { Locale } from '@lib/locale-resolver/LocaleResolver';
 import { Divider, MenuItem } from '@mui/material';
 import SessionService from '@services/session/SessionService';
 import { UserWithExpiration } from '@services/session/User';
+import DropdownMenu from '@theme/dropdown-menu/DropdownMenu';
+import Header from '@theme/header/Header';
+import HeaderAction from '@theme/header/HeaderAction';
+import LocaleSelector from '@theme/locale-selector/LocaleSelector';
 import { useObservable } from 'micro-observables';
 import { getGlobalInstance } from 'plume-ts-di';
-import DropdownMenu from '../../theme/DropdownMenu';
-import LocaleSelector from '../../theme/LocaleSelector';
-
-import scss from './header.module.scss';
 
 function makeInitials(fullName?: string): string {
   if (!fullName) {
@@ -25,59 +24,60 @@ function makeInitials(fullName?: string): string {
   return initials;
 }
 
-function LocaleSelectorContainer() {
+type LocaleSelectorContainerProps = {
+  className?: string,
+};
+
+function LocaleSelectorContainer({ className }: Readonly<LocaleSelectorContainerProps>) {
   const localeService: LocaleService = getGlobalInstance(LocaleService);
-  const currentLocale: Locale | undefined = useObservable(localeService.getCurrentLocale());
+  const currentLocale: Locale = useObservable(localeService.getCurrentLocale());
 
   return (
     <LocaleSelector
       currentLocale={currentLocale}
       availableLocales={localeService.getAvailableLocales()}
       onLocaleSelected={(newLocale: Locale) => localeService.setCurrentLocale(newLocale)}
+      className={className}
     />
   );
 }
 
 type Props = {
-  id: string,
+  className?: string,
 };
 
-export default function Header({ id }: Props) {
+export default function AppHeader({ className }: Readonly<Props>) {
   const sessionService: SessionService = getGlobalInstance(SessionService);
   const currentUser: UserWithExpiration | undefined = useObservable(sessionService.getCurrentUser());
   const { messages }: Messages = useMessages();
 
   return (
-    <header id={id} className={scss.mainHeader}>
-      <h1>{messages.app.name}</h1>
-      <div className={scss.headerActions}>
-        <div className={scss.headerAction}>
-          <LocaleSelectorContainer />
-        </div>
-        {
-          currentUser
-          && (
-            <div
-              className={classNames(scss.headerAction, scss.headerActionCircle)}
+    <Header title={messages.app.name} className={className}>
+      <HeaderAction>
+        <LocaleSelectorContainer />
+      </HeaderAction>
+      {
+        currentUser
+        && (
+          <HeaderAction circle>
+            <DropdownMenu
+              label={makeInitials(currentUser.fullName)}
+              id="user-menu"
+              hideEndIcon
             >
-              <DropdownMenu
-                label={makeInitials(currentUser.fullName)}
-                id="user-menu"
+              <MenuItem disabled>
+                {currentUser.fullName}
+              </MenuItem>
+              <Divider />
+              <MenuItem
+                onClick={() => sessionService.disconnect()}
               >
-                <MenuItem disabled>
-                  {currentUser.fullName}
-                </MenuItem>
-                <Divider />
-                <MenuItem
-                  onClick={() => sessionService.disconnect()}
-                >
-                  {messages.action.disconnect}
-                </MenuItem>
-              </DropdownMenu>
-            </div>
-          )
-        }
-      </div>
-    </header>
+                {messages.action.disconnect}
+              </MenuItem>
+            </DropdownMenu>
+          </HeaderAction>
+        )
+      }
+    </Header>
   );
 }

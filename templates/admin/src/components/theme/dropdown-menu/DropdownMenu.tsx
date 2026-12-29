@@ -1,11 +1,14 @@
+import classNames from '@lib/class-names/ClassNames';
 import { Button, Icon, Menu } from '@mui/material';
 import { ReactNode, useState } from 'react';
-import { IconType } from './IconType';
+import { IconType } from '@theme/IconType';
 
 export type DropdownMenuType = {
   icon?: IconType,
   label: string,
   id: string,
+  className?: string,
+  hideEndIcon?: boolean,
   subscribeOnClick?: (onClick: () => void) => void,
   children?: ReactNode,
 };
@@ -38,14 +41,18 @@ export function useOnClickSubscriber() {
  * @param id The html ID of the menu (not sure why this is required)
  * @param icon The icon name of the dropdown
  * @param label The text label of the dropdown
+ * @param className Additional class name applied to the menu button
+ * @param hideEndIcon Whether the expand icon should be hidden
  * @param subscribeOnClick Should be provided using {@link useOnClickSubscriber}
- if the dropdown menu should collapse when an item is clicked
+  if the dropdown menu should collapse when an item is clicked
  * @param children The MenuItem children
  */
 export default function DropdownMenu({
   id,
   icon,
   label,
+  className,
+  hideEndIcon = false,
   subscribeOnClick,
   children,
 }: DropdownMenuType) {
@@ -68,8 +75,9 @@ export default function DropdownMenu({
       <Button
         aria-controls={id}
         aria-haspopup="true"
+        className={classNames(className)}
         onClick={handleClick}
-        endIcon={<Icon>expand_more</Icon>}
+        endIcon={hideEndIcon ? undefined : <Icon>expand_more</Icon>}
       >
         {
           icon

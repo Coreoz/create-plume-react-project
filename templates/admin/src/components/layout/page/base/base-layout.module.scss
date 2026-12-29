@@ -1,33 +1,33 @@
-#main-layout {
+.base-layout {
   height: 100%;
   display: grid;
   grid-template-areas: 'nav content';
   grid-template-columns: auto 1fr;
   grid-template-rows: auto;
 
-  #content-layout {
+  &__navigation {
+    grid-area: nav;
+  }
+
+  &__content {
     grid-area: content;
     display: grid;
     grid-template-areas: /* stylelint-disable-line declaration-colon-space-after */
       'header'
-      'content';
+      'main';
     grid-template-columns: 1fr auto;
     grid-template-rows: auto 1fr;
     height: 100%;
     overflow: hidden;
-
-    #main-header {
-      grid-area: header;
-    }
-
-    #main-content {
-      grid-area: content;
-      height: 100%;
-      overflow: hidden;
-    }
   }
 
-  .main-nav {
-    grid-area: nav;
+  &__header {
+    grid-area: header;
+  }
+
+  &__main {
+    grid-area: main;
+    height: 100%;
+    overflow: hidden;
   }
 }

@@ -1,16 +1,14 @@
 import usePlumeTheme, { PlumeAdminThemeComponents } from '@components/hooks/ThemeHook';
-import {
-  SearchActions,
-  SearchDisplay,
-  SearchDisplayFilters,
-  SearchHead,
-  SearchInput,
-  SearchLayout,
-  SearchResults,
-  SearchResultsActions,
-  SearchResultsHead,
-  SearchResultsList,
-} from '@components/layout/search/SearchLayout';
+import SearchLayout from '@components/layout/search/SearchLayout';
+import SearchActions from '@theme/search/actions/SearchActions';
+import SearchDisplay from '@theme/search/display/SearchDisplay';
+import SearchDisplayFilters from '@theme/search/display-filters/SearchDisplayFilters';
+import SearchHead from '@theme/search/head/SearchHead';
+import SearchInput from '@theme/search/input/SearchInput';
+import SearchResults from '@theme/search/results/SearchResults';
+import SearchResultsActions from '@theme/search/results-actions/SearchResultsActions';
+import SearchResultsHead from '@theme/search/results-head/SearchResultsHead';
+import SearchResultsList from '@theme/search/results-list/SearchResultsList';
 import Button from '@theme/action/button/Button';
 import useMessages, { Messages } from '@i18n/hooks/messagesHook';
 import ActionStyle from '@lib/plume-admin-theme/action/ActionStyle';
@@ -155,7 +153,11 @@ export default function UsersList(
             </FilterMenu>
           </SearchDisplayFilters>
           <SearchResults>
-            <SearchResultsHead title={messages.user.found(totalCount)} isLoading={isLoading}>
+            <SearchResultsHead
+              title={messages.user.found(totalCount)}
+              isLoading={isLoading}
+              loadingLabel={messages.label.loading}
+            >
               <SortSelect<UserSort>
                 messageKey="user"
                 sortOptions={sortOptions}
@@ -166,6 +168,7 @@ export default function UsersList(
             <SearchResultsList
               isEmpty={!usersWithRoles?.users.length}
               isLoading={isLoading}
+              emptyStateLabel={messages.label.empty}
             >
               {
                 displayedItems.map((user: AdminUserDetails) => (

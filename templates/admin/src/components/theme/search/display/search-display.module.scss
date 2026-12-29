@@ -1,0 +1,9 @@
+.search-display {
+  grid-area: search-display;
+  display: grid;
+  grid-template-areas: 'search-filters search-results';
+  grid-template-columns: 1fr 5fr;
+  grid-template-rows: auto;
+  height: 100%;
+  overflow: hidden;
+}

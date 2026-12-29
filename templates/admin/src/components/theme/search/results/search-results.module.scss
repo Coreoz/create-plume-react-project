@@ -1,0 +1,12 @@
+.search-results {
+  grid-area: search-results;
+  display: grid;
+  grid-template-areas: /* stylelint-disable-line declaration-colon-space-after */
+    'head'
+    'results'
+    'actions';
+  grid-template-rows: 45px auto 45px;
+  gap: $spacer-3;
+  height: 100%;
+  overflow: hidden;
+}

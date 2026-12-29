@@ -1,0 +1,46 @@
+.header {
+  display: flex;
+  align-items: center;
+  height: $height-header;
+  border-bottom: $separator;
+  padding-left: $spacer-8;
+
+  &__title {
+    color: $primary-color;
+    padding: $spacer-4 0;
+    font-size: $font-size-extra-large;
+  }
+
+  &__actions {
+    display: flex;
+    height: 100%;
+    margin-left: auto;
+  }
+
+  &__action {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 $spacer-5;
+    border-left: $separator;
+    color: $secondary-color;
+  }
+
+  &__action-control {
+    padding: $spacer-2;
+    text-align: center;
+    font-size: $font-size-medium;
+
+    &--circle {
+      min-width: unset;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      color: $secondary-color;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: $gray-lighter;
+    }
+  }
+}
